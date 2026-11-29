@@ -1,0 +1,8 @@
+{
+  "name": "wn-wedding-site",
+  "private": true,
+  "description": "WN wedding site \u00b7 /seating uses a Netlify Function with Netlify Blobs",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}

@@ -33,3 +33,9 @@ node print/render.js        # ใช้ Playwright สร้าง PDF/PNG ใ�
 ตั้งค่าใน `config.js` อย่างใดอย่างหนึ่ง: `rsvp.formUrl` (Google Form), `rsvp.webhookUrl` (Google Apps Script → Sheet) ถ้าว่างทั้งคู่จะเป็นโหมดสาธิต
 
 ชุดออกแบบเดิมในบัญชี Claude: WN Invitation Suite Mockup · WN Envelope · WN Liner Maker · WN Garden Reception
+
+## ผังที่นั่ง `/seating` (ใช้ภายใน ไม่ได้ลิงก์จากหน้าแขก)
+- แอปจัดโต๊ะ `seating/index.html` เปิดด้วยลิงก์ที่มีรหัส `https://eternallywn.netlify.app/seating/#k=…` (รหัสอยู่กับบ๊อบ ไม่อยู่ใน repo)
+- ข้อมูลกลางเก็บใน Netlify Blobs store `wn-seating` ผ่าน function `netlify/functions/seating.mjs` (`/api/seating`) ใครมีลิงก์แก้ได้ทุกคน เห็นการแก้ของกันและกันภายใน ~8 วินาที มีสำรองรายวัน `backup/YYYY-MM-DD`
+- repo นี้ไม่มีรายชื่อแขก ครั้งแรกให้นำเข้าไฟล์ JSON จากแอปเดิม (☰ → นำเข้า)
+- หน้าแขก (index, garden) ยังไม่ได้ใช้ข้อมูลนี้

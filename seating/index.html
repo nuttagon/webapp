@@ -129,6 +129,7 @@ kbd{font:11px/1 ui-monospace,monospace;border:1px solid var(--border);border-bot
 .tname .rl{display:block;font-size:12px;line-height:15px;color:var(--mfg);font-weight:400}
 .tname.sel .rl{color:rgba(255,255,255,.85)}
 .tcards .empty{font-size:13px}
+.moved{background:#FFF1E0;border:1px solid #E8B77A;color:#6B3A10;border-radius:12px;padding:10px 14px;margin:0 0 10px;font-size:14px;line-height:1.6}.moved .btn{margin-left:8px}
 .tcards .tname.cross{color:var(--plum)}.tcards .tname.cross.groom{color:var(--forest)}
 @media(max-width:640px){.tcards{grid-template-columns:1fr}.tcards .tbl.long{grid-column:auto}.tcards .tbl.long .cnames{column-count:1}}
 .half{position:absolute;top:0}
@@ -789,7 +790,7 @@ function topHTML(){
  :(window.WN_REMOTE&&SHARED.err)?`<span class="saved err">⚠ ${esc(SHARED.err)}</span>`
  :FILE.api?(FILE.err?`<span class="saved err" title="${esc(FILE.err)}">⚠ บันทึกลงโฟลเดอร์ไม่ได้ · เปิด start-mac.command ค้างไว้ไหม</span>`:FILE.dirty||FILE.busy?`<span class="saved">กำลังบันทึกลงโฟลเดอร์…</span>`:FILE.saved?`<span class="saved" title="บันทึกที่ wedding-seating/data/รายชื่อแขก.json และ .csv">✓ บันทึกลงโฟลเดอร์แล้ว ${hm(FILE.saved)}</span>`:`<span class="saved">✓ เปิดจากโฟลเดอร์</span>`)
  :S.saveErr?`<span class="saved err">⚠ บันทึกในเบราว์เซอร์ไม่ได้ · กดส่งออก JSON เก็บไว้</span>`:S.saved?`<span class="saved" title="${location.protocol==='file:'?'เปิดผ่าน start-mac.command เพื่อให้บันทึกลงไฟล์ในโฟลเดอร์ด้วย':''}">✓ บันทึกในเบราว์เซอร์แล้ว ${hm(S.saved)}${location.protocol==='file:'?' · ยังไม่ลงโฟลเดอร์':''}</span>`:'';
- return `<header class="top"><div class="logo">W·N</div><div><h1>ผังที่นั่ง Wanida &amp; Nattakorn</h1><div class="sub">16 · 01 · 2027 · บ้านเคียงสะหวัน</div></div><span class="sp"></span>${saved}
+ return `${window.WN_MOVED?`<div class="moved">⚠️ <b>หน้านี้เลิกใช้แล้ว</b> · ที่แก้ในหน้านี้ไม่ได้บันทึกให้คนอื่นเห็น ใช้ลิงก์ใหม่ที่บ๊อบส่งให้แทน · ถ้าแก้รายชื่อไว้ในหน้านี้ กดส่งออกแล้วส่งไฟล์ให้บ๊อบ <button class="btn primary sm" data-act="export-json">⤓ ส่งออกรายชื่อที่แก้ไว้</button></div>`:''}<header class="top"><div class="logo">W·N</div><div><h1>ผังที่นั่ง Wanida &amp; Nattakorn</h1><div class="sub">16 · 01 · 2027 · บ้านเคียงสะหวัน</div></div><span class="sp"></span>${saved}
  <button class="btn sm" data-act="undo" ${S.hist.length?'':'disabled'} title="ย้อนกลับ (Ctrl+Z)">↶ ย้อนกลับ</button><button class="btn sm" data-act="redo" ${S.fut.length?'':'disabled'} title="ทำซ้ำ (Ctrl+Shift+Z)">↷</button>
  <details class="menu"><summary class="btn sm">☰ ไฟล์ / พิมพ์</summary><div class="pop">
  <button data-act="import">⤒ นำเข้า JSON หรือ CSV<small>CSV จาก Excel / Google Sheets ได้</small></button>
@@ -1123,7 +1124,20 @@ async function handleFile(file){
  if(!file)return;let text;try{text=await file.text()}catch{toast('อ่านไฟล์ไม่สำเร็จ',{kind:'warn'});return}
  if(/\.json$/i.test(file.name)||/^\s*\{/.test(text)){let st=null;try{st=parseState(JSON.parse(text))}catch{}
   if(!st){toast('ไฟล์นี้ไม่ใช่รายชื่อที่นั่งของงานนี้',{kind:'warn'});return}
-  confirmBox('แทนที่รายชื่อทั้งหมด?',`ไฟล์ «${esc(file.name)}» มี ${st.guests.length} รายการ ${sumP(st.guests.filter(g=>!g.removed))} คน<br>ข้อมูลปัจจุบันจะถูกเก็บเป็นจุดสำรองไว้ก่อน กู้คืนได้จากเมนู ไฟล์ → จุดสำรอง`,'นำเข้า',false,()=>{snapshot('ก่อนนำเข้า '+file.name);if(SHARED.waitSeed&&SHARED.ref){SHARED.waitSeed=false;SHARED.ready=true}commit(st,`นำเข้า ${st.guests.length} รายการแล้ว`);S.sel.clear()});return}
+  const fp=sd=>{const gs=st.guests.filter(g=>g.side===sd&&!g.removed);return `${gs.length} รายการ · ${sumP(gs)} คน`};
+  const cur=sd=>{const gs=S.st.guests.filter(g=>g.side===sd&&!g.removed);return `${gs.length} รายการ · ${sumP(gs)} คน`};
+  const m=openModal(`<div class="dlg"><h2>นำเข้าไฟล์รายชื่อ</h2><p class="desc">«${esc(file.name)}» มี ${st.guests.length} รายการ ${sumP(st.guests.filter(g=>!g.removed))} คน · เก็บจุดสำรองของหน้านี้ไว้ก่อนเสมอ</p>
+  <label class="opt"><input type="radio" name="jm" value="bride"><span><b>เฉพาะแขกฝั่งเจ้าสาว</b><small>ใช้ฝั่งเจ้าสาวจากไฟล์ (${fp('bride')}) แทนของหน้านี้ (${cur('bride')}) · แขกฝั่งเจ้าบ่าวในหน้านี้ไม่เปลี่ยน</small></span></label>
+  <label class="opt"><input type="radio" name="jm" value="groom"><span><b>เฉพาะแขกฝั่งเจ้าบ่าว</b><small>ใช้ฝั่งเจ้าบ่าวจากไฟล์ (${fp('groom')}) แทนของหน้านี้ (${cur('groom')}) · แขกฝั่งเจ้าสาวในหน้านี้ไม่เปลี่ยน</small></span></label>
+  <label class="opt"><input type="radio" name="jm" value="all" ${S.st.guests.length?'':'checked'}><span><b>แทนที่ทั้งหมด</b><small>ใช้ไฟล์นี้ทั้งชุดแทนรายชื่อในหน้านี้</small></span></label>
+  <div class="foot"><span class="sp"></span><button class="btn" data-m="close">ยกเลิก</button><button class="btn primary" data-ok>นำเข้า</button></div></div>`);
+  if(S.st.guests.length){const b=st.guests.some(g=>g.side==='bride'&&!g.removed);m.querySelector(`input[value=${b?'bride':'all'}]`).checked=true}
+  m.querySelector('[data-ok]').onclick=()=>{const mode=(m.querySelector('input[name=jm]:checked')||{}).value||'all';closeModal();
+   snapshot('ก่อนนำเข้า '+file.name);if(SHARED.waitSeed&&SHARED.ref){SHARED.waitSeed=false;SHARED.ready=true}
+   if(mode==='all'){commit(st,`นำเข้า ${st.guests.length} รายการแล้ว`)}
+   else{const keep=S.st.guests.filter(g=>g.side!==mode),ids=new Set(keep.map(g=>g.id));const add=st.guests.filter(g=>g.side===mode).map(g=>ids.has(g.id)?{...g,id:uid()}:g);
+    commit(withGuests(()=>[...keep,...add]),`นำเข้าแขกฝั่ง${mode==='bride'?'เจ้าสาว':'เจ้าบ่าว'} ${add.length} รายการ · ${sumP(add.filter(g=>!g.removed))} คน`)}
+   S.sel.clear()};return}
  const add=csvToGuests(parseCSV(text));if(!add.length){toast('ไม่พบรายชื่อในไฟล์ CSV',{kind:'warn'});return}
  const existing=new Set(S.st.guests.map(g=>nkey(g.name)));const dupN=add.filter(g=>existing.has(nkey(g.name))).length;
  const m=openModal(`<div class="dlg"><h2>นำเข้า CSV</h2><p class="desc">«${esc(file.name)}» · ${add.length} รายการ · ${sumP(add)} คน${dupN?` · ชื่อที่มีอยู่แล้ว ${dupN}`:''}</p>

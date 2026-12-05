@@ -139,7 +139,7 @@ for d in 'LR':
              f'<image href="{PHOTO_URI}" x="0" y="0" width="{FW:.1f}" height="{FH:.1f}" preserveAspectRatio="none"/></g>')
     art = f'<path d="{cut}" fill="{CREAM}"/>{photo}{rib}{plinth(d)}'
     svg = lambda body: f'<svg id="c" xmlns="http://www.w3.org/2000/svg" width="{W}mm" height="{H}mm" viewBox="0 0 {W} {H}">{body}</svg>'
-    open(os.path.join(OUT, f'bike_{d}.html'), 'w').write(HEAD + svg(art + f'<path d="{cut}" fill="none" stroke="#EC008C" stroke-width="1.2"/>') + '</body></html>')
+    open(os.path.join(OUT, f'bike_{d}.html'), 'w').write(HEAD + svg(art) + '</body></html>')   # print file: no cut line (it lives in the CUTLINE file)
     open(os.path.join(OUT, f'bike_{d}_CUTLINE.html'), 'w').write(HEAD + svg(f'<path d="{cut}" fill="none" stroke="#EC008C" stroke-width="1.2"/>') + '</body></html>')
 json.dump({'W': W, 'H': H}, open(os.path.join(OUT, 'bike_size.json'), 'w'))
 print('figure', round(FW), 'x', round(FH), 'mm; bottle neck share', [round(v, 3) for v in neck])

@@ -323,7 +323,7 @@
     };
     if (W.rsvp.webhookUrl) {
       paint([], true); roll.innerHTML = '<p class="credit-empty">กำลังโหลดคำอวยพร…</p>';
-      fetch(W.rsvp.webhookUrl + (W.rsvp.webhookUrl.includes('?') ? '&' : '?') + 'wishes=1').then((r) => r.json()).then((d) => paint((d && d.wishes) || [], true)).catch(() => paint([], true));
+      fetch(W.rsvp.webhookUrl + (W.rsvp.webhookUrl.includes('?') ? '&' : '?') + 'wishes=1').then((r) => r.json()).then((d) => paint(((d && d.wishes) || []).slice().reverse(), true)) // the sheet is oldest-first; show the newest wish first.catch(() => paint([], true));
     } else paint(W.sampleWishes || [], false);
     const hold = (on) => reel.classList.toggle('paused', on);
     reel.addEventListener('pointerdown', () => hold(true)); ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => reel.addEventListener(t, () => hold(false)));

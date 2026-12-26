@@ -258,8 +258,7 @@
         status.innerHTML = `ส่งเข้าระบบไม่สำเร็จ ลองกดส่งอีกครั้ง หรือส่งคำตอบให้เราทาง LINE<br><a class="btn" style="margin-top:10px" target="_blank" rel="noopener" href="https://line.me/R/share?text=${encodeURIComponent(sum)}">ส่งคำตอบทาง LINE</a>`;
       }
     });
-    if (guestSel) { guestSel.setAttribute('list', 'guestNames'); if (toName && !guestSel.value) guestSel.value = toName; }   // เติมชื่อจาก e-card (?to=)
-    const dl = $('#guestNames'); if (dl) dl.innerHTML = G.map((g) => `<option value="${esc(g.name)}"></option>`).join('');
+    if (guestSel && toName && !guestSel.value) guestSel.value = toName;   // เติมชื่อจาก e-card (?to=) · ไม่แสดงรายชื่อแขกคนอื่นให้เลือก
   }
 
   // ---------- zoom the printed card (same as e-card) ----------

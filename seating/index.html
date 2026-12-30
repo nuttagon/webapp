@@ -360,11 +360,77 @@ body.has-bulk #app{padding-bottom:64px}
 .bk small{color:var(--mfg);display:block}
 .planlist{font-size:13px;display:flex;flex-wrap:wrap;gap:4px}
 .planlist span{background:var(--muted);border-radius:7px;padding:2px 7px}
+/* day-of view */
+.daywrap{display:flex;flex-direction:column;gap:10px}
+.dstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.dstat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 12px;min-width:0}
+.dstat.hero{border-color:var(--rose);background:#FFF8FA}
+.dstat .k{font-size:13px;color:var(--mfg)}
+.dstat .v{font-size:26px;font-weight:600;line-height:1.25}
+.dstat .v small{font-size:14px;color:var(--mfg);font-weight:500}
+.dstat .s{font-size:12.5px;color:var(--mfg)}
+.dstat .s.danger,.dstat .s b{color:var(--danger)}
+.bandsum{display:flex;flex-direction:column;gap:2px;margin-top:4px;font-size:14px}
+.bandsum span{display:flex;align-items:center;gap:6px}
+.bandsum i{width:22px;height:9px;border-radius:5px;display:inline-block}
+.dtools,.dchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dtools .sp,.dchips .sp{flex:1}
+.dsel{font-size:13px;color:var(--mfg);display:flex;align-items:center;gap:6px}
+.dsel select{font:inherit;color:var(--ink);border:1px solid var(--border);border-radius:9px;padding:4px 8px;background:var(--card)}
+.walkin{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--mint);border:1px dashed var(--gbd);border-radius:12px;padding:8px 12px}
+.walkin input{flex:1;min-width:200px;font:inherit;border:1px solid var(--gbd);border-radius:9px;padding:6px 10px;background:#fff}
+.walkin select{font:inherit;border:1px solid var(--gbd);border-radius:9px;padding:5px 8px;background:#fff}
+.walkin small{flex-basis:100%;color:var(--mfg);font-size:12px}
+.dgrid{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.dgrid th{position:sticky;top:0;background:var(--muted);font-size:12.5px;font-weight:600;color:var(--mfg);text-align:left;padding:7px 8px;z-index:1}
+.dgrid td{padding:6px 8px;border-top:1px solid var(--border);vertical-align:middle}
+.drow.bride td:first-child{box-shadow:inset 4px 0 var(--rose)}.drow.groom td:first-child{box-shadow:inset 4px 0 var(--sage)}
+.drow.here{background:#F6FBF7}
+.c-name b{font-weight:600}.c-name small{display:block;font-size:12px;color:var(--mfg)}
+.c-name .ppl{font-size:12px;background:var(--muted);border-radius:7px;padding:1px 6px;color:var(--mfg)}
+.dgrid .cell{font:inherit;font-size:14px;border:1px solid transparent;border-radius:8px;padding:5px 6px;background:transparent;color:var(--ink);max-width:100%}
+.dgrid .cell:hover,.dgrid .cell:focus{border-color:var(--border);background:#fff}
+.dgrid select.cell{border-color:var(--border);background:#fff;height:auto;min-height:34px;line-height:1.45;padding:4px 6px}
+.dgrid .cell{height:auto;min-height:34px;line-height:1.45}.dgrid .c-seat .cell{width:62px}.dgrid .c-lucky .cell{width:70px;font-variant-numeric:tabular-nums;letter-spacing:.12em;font-weight:600}
+.dgrid .c-note .cell{width:100%;min-width:110px}.dgrid .c-tbl .cell{width:auto;min-width:150px}
+.c-fav{white-space:nowrap}.dgrid .c-fav select.cell{width:128px}
+.dgrid .lb{display:none}
+.inbtn{font:inherit;font-size:14px;font-weight:600;border:1.5px solid var(--plum);color:var(--plum);background:#fff;border-radius:10px;padding:6px 12px;cursor:pointer;white-space:nowrap;min-width:92px}
+.inbtn.on{background:var(--forest);border-color:var(--forest);color:#fff}
+.inbtn small{font-weight:400;opacity:.85}
+.gotbtn{font:inherit;font-size:12.5px;border:1px solid var(--border);background:#fff;color:var(--mfg);border-radius:8px;padding:4px 8px;margin-left:4px;cursor:pointer}
+.gotbtn.on{background:var(--mint);border-color:var(--gbd);color:var(--forest);font-weight:600}
+.c-band{white-space:nowrap}
+.bd{font:inherit;font-size:12.5px;border:1.5px solid var(--bc);color:var(--ink);background:#fff;border-radius:999px;padding:3px 9px;margin-right:3px;cursor:pointer}
+.bd.on{background:var(--bc);color:#fff;font-weight:600}
+.favlist{display:flex;flex-direction:column;gap:6px;margin:4px 0 8px}
+.favrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.favrow>input{flex:1;min-width:140px;font:inherit;border:1px solid var(--border);border-radius:9px;padding:6px 10px}
+.favrow label{font-size:13px;color:var(--mfg)}.favrow label input{width:70px;font:inherit;border:1px solid var(--border);border-radius:9px;padding:5px 8px}
+.favrow small{color:var(--mfg);font-size:12px;min-width:64px}
+@media (max-width:760px){
+ .dgrid,.dgrid tbody{display:block;border:0;background:none}
+ .dgrid thead{display:none}
+ .drow{display:grid;grid-template-columns:1fr auto;gap:6px 8px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+ .drow.here{background:#F6FBF7}
+ .drow td{border:0;padding:0;box-shadow:none!important}
+ .drow.bride{border-left:5px solid var(--rose)}.drow.groom{border-left:5px solid var(--sage)}
+ .c-name{grid-column:1;grid-row:1}.c-in{grid-column:2;grid-row:1;text-align:right}
+ .c-tbl,.c-seat,.c-lucky{display:flex;align-items:center;gap:6px}
+ .c-tbl{grid-column:1/-1;grid-row:2}.c-seat{grid-column:1;grid-row:3}.c-lucky{grid-column:2;grid-row:3}
+ .c-fav{grid-column:1/-1;grid-row:4}.c-band{grid-column:1/-1;grid-row:5}.c-note{grid-column:1/-1;grid-row:6}
+ .dgrid .lb{display:inline;font-size:12.5px;color:var(--mfg);min-width:44px}
+ .c-tbl select{flex:1}
+ .dgrid .cell{border-color:var(--border);background:#fff}
+ .dgrid .c-fav select.cell{width:auto;flex:1}.c-fav{display:flex;gap:6px}.c-lucky{justify-content:flex-end}
+ .bd{padding:5px 12px}
+}
+
 /* print */
 #print{display:none}
 @media print{
  @page{size:A4;margin:12mm}
- body{background:#fff}
+ html,body{background:#fff!important}
  #app,#toast,#modal{display:none!important}
  #print{display:block;color:#111;font-size:11.5pt}
  #print h1{font-size:17pt;font-weight:500;margin:4px 0}
@@ -377,6 +443,16 @@ body.has-bulk #app{padding-bottom:64px}
  #print .cols2{column-count:2;column-gap:10mm}
  #print .cols2 .ln{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dotted #bbb;padding:2px 0;break-inside:avoid}
  #print .letter{font-weight:700;margin-top:6px;break-after:avoid;color:#7E3B52}
+ #print .cpwrap{display:grid;grid-template-columns:repeat(3,62mm);grid-auto-rows:45mm;justify-content:center}
+ #print .cp{position:relative;box-sizing:border-box;border:.2mm dashed #b9b0aa;padding:3.2mm 4mm 2.6mm;display:flex;flex-direction:column;align-items:center;text-align:center;break-inside:avoid;overflow:hidden;color:#2b2427}
+ #print .cpwn{position:absolute;left:3mm;top:2.6mm;width:10mm;height:auto}
+ #print .cpk{font-size:6.3pt;letter-spacing:.14em;color:#7E3B52;margin-top:.6mm}
+ #print .cpn{font-family:Georgia,"Times New Roman",serif;font-size:27pt;letter-spacing:.16em;line-height:1.05;margin:1mm 0 .6mm;font-variant-numeric:lining-nums tabular-nums}
+ #print .cpname{font-size:9.6pt;font-weight:600;line-height:1.25;max-height:2.5em;overflow:hidden}
+ #print .cpt{font-size:8.4pt;color:#5a4d52}
+ #print .cp.blank .line{align-self:stretch;text-align:left;font-size:7.5pt;font-weight:400;color:#8a7f83;border-bottom:.2mm solid #b9b0aa;padding-top:1.6mm;line-height:1.1}
+ #print .cpf{margin-top:auto;font-size:6pt;color:#8a7f83;letter-spacing:.02em}
+
  #print .r{text-align:right}
 }
 /* responsive */
@@ -458,7 +534,7 @@ function normGuest(g,i){
  if(!g||typeof g!=='object'||typeof g.name!=='string'||!g.name.trim())return null;
  const removed=g.removed===true||g.table==='removed'||g.status==='removed';
  const table=typeof g.table==='string'&&TBL.has(g.table)?g.table:null;
- return {id:typeof g.id==='string'&&g.id.trim()?g.id.trim():`imported-${i+1}`,name:g.name.trim(),group:(typeof g.group==='string'?g.group.trim():'')||'ไม่ระบุกลุ่ม',side:g.side==='groom'?'groom':'bride',base:clamp(g.base,0,40,1),plus:clamp(g.plus,0,40,0),kids:clamp(g.kids,0,40,0),kidsCut:clamp(g.kidsCut,0,40,0),table:removed?null:table,removed,note:typeof g.note==='string'?g.note.trim():'',real:typeof g.real==='string'?g.real.trim():''};
+ return {id:typeof g.id==='string'&&g.id.trim()?g.id.trim():`imported-${i+1}`,name:g.name.trim(),group:(typeof g.group==='string'?g.group.trim():'')||'ไม่ระบุกลุ่ม',side:g.side==='groom'?'groom':'bride',base:clamp(g.base,0,40,1),plus:clamp(g.plus,0,40,0),kids:clamp(g.kids,0,40,0),kidsCut:clamp(g.kidsCut,0,40,0),table:removed?null:table,removed,note:typeof g.note==='string'?g.note.trim():'',real:typeof g.real==='string'?g.real.trim():'',seat:typeof g.seat==='string'||typeof g.seat==='number'?String(g.seat).trim().slice(0,12):'',favor:typeof g.favor==='string'?g.favor.trim().slice(0,8):'',favorGot:g.favorGot===true,lucky:/^\d{3}$/.test(String(g.lucky??''))?String(g.lucky):'',band:['G','P','Y'].includes(g.band)?g.band:'',arrived:Number.isFinite(+g.arrived)&&+g.arrived>0?Math.round(+g.arrived):0};
 }
 function migrateLayout(guests){
  /* ผังชั่วคราว 53 โต๊ะ → ผังจริง 45 โต๊ะ: เจ้าบ่าว 43-49 เลื่อนเป็น 39-45 · โต๊ะ 39-42 (เจ้าสาว) และ 50-53 ถูกตัด */
@@ -466,6 +542,17 @@ function migrateLayout(guests){
  for(const g of guests){if(!g||typeof g.table!=='string')continue;const t=g.table;if(drop.has(t)){moved.push(g);g.table=null}else if(map[t])g.table=map[t]}
  return moved;
 }
+/* ของชำร่วย (วันงาน): ตั้งต้น 3 แบบ แก้ชื่อ/จำนวน/เพิ่มได้ในแอป · นับ 1 ชิ้นต่อรายชื่อ */
+const FAVOR_DEFAULT=[{id:'a',name:'มาเดอลีน',stock:50},{id:'b',name:'ครก',stock:50},{id:'c',name:'กล่องยา',stock:150}];
+function normFavorTypes(a){if(!Array.isArray(a))return FAVOR_DEFAULT.map(x=>({...x}));const seen=new Set(),out=[];
+ for(const x of a){if(!x||typeof x!=='object')continue;const id=String(x.id||'').trim().slice(0,8),name=String(x.name||'').trim().slice(0,40);if(!id||!name||seen.has(id))continue;seen.add(id);out.push({id,name,stock:clamp(x.stock,0,5000,0)})}
+ return out}
+/* สายรัดข้อมือ (ชุด 5 ธ.ค.) */
+const BANDS=[{v:'G',name:'เขียว',label:'โสดแบบมีระดับ',en:'SINGLE',c:'#6F9A5B'},{v:'P',name:'ชมพู',label:'Reserved ตลอดชีพ',en:'TAKEN',c:'#D58AA0'},{v:'Y',name:'เหลือง',label:'ติดจอง รอโอน',en:'HOLD',c:'#E2B33C'}];
+const BANDMAP=new Map(BANDS.map(b=>[b.v,b]));
+const adults=g=>g.base+g.plus;
+const TITLE_RE_SORT=/^(คุณ|พี่|น้อง|น้า|ลุง|ป้า|ยาย|ตา|แม่|พ่อ|อ้าย|นพ\.|ทพญ\.|ทพ\.|ผศ\.|รศ\.|ดร\.|ภก\.|ภญ\.|นาย|นางสาว|นาง|อ\.|อาจารย์)\s*/;
+const sortName=n=>n.replace(TITLE_RE_SORT,'');
 function parseState(o){
  if(!o||typeof o!=='object'||Array.isArray(o)||!Array.isArray(o.guests))return null;
  o={...o,guests:o.guests.map(g=>g&&typeof g==='object'?{...g}:g)};
@@ -479,14 +566,14 @@ function parseState(o){
   for(const t of TABLES){if(t.kind!=='round')continue;const old=o.caps&&clamp(o.caps[t.id],8,10,0);const need=Math.min(10,ld[t.id]||0);const n=Math.max(8,Math.min(old||10,need));if(n>8)caps[t.id]=n;else delete caps[t.id]}}
  /* sideV 2 (29 พ.ย.): ผังกลับด้าน ซ้าย=เจ้าบ่าว · แขกที่มีอยู่ทั้งหมดเป็นฝั่งเจ้าบ่าว */
  if(o.sideV!==2)for(const g of out)g.side='groom';
- return {version:1,layout:LAYOUT,capsV:2,sideV:2,inbox:Array.isArray(o.inbox)?o.inbox.filter(x=>typeof x==='string').slice(-50):[],extra5:o.extra5===true,caps,guests:out,brideTarget:clamp(o.brideTarget,0,5000,200),groomTarget:clamp(o.groomTarget,0,5000,200)};
+ return {version:1,layout:LAYOUT,capsV:2,sideV:2,inbox:Array.isArray(o.inbox)?o.inbox.filter(x=>typeof x==='string').slice(-50):[],extra5:o.extra5===true,caps,guests:out,brideTarget:clamp(o.brideTarget,0,5000,200),groomTarget:clamp(o.groomTarget,0,5000,200),favorTypes:normFavorTypes(o.favorTypes),luckySpare:Array.isArray(o.luckySpare)?[...new Set(o.luckySpare.map(String).filter(x=>/^\d{3}$/.test(x)))]:[]};
 }
 const defaultState=()=>parseState(clone(DATA.state));
 
 /* ---------- app state ---------- */
-const S={st:null,hist:[],fut:[],view:'map',side:'all',group:'all',query:'',issue:null,sel:new Set(),openTable:null,dq:'',sort:{k:'group',d:1},zoom:null,gopen:new Set(),quickGroup:'',quickSide:'bride',mapMode:(window.innerWidth<700?'cards':'plan'),saved:null,saveErr:false,showRemoved:true,D:null,groupList:[]};
-try{const u=JSON.parse(localStorage.getItem(UKEY)||'{}');if(['map','grid','groups'].includes(u.view))S.view=u.view;if(u.sort&&u.sort.k)S.sort=u.sort;if(typeof u.zoom==='number')S.zoom=u.zoom;if(typeof u.quickGroup==='string')S.quickGroup=u.quickGroup;if(['plan','cards'].includes(u.mapMode))S.mapMode=u.mapMode}catch{}
-function saveUI(){try{localStorage.setItem(UKEY,JSON.stringify({view:S.view,sort:S.sort,zoom:S.zoom,quickGroup:S.quickGroup,mapMode:S.mapMode}))}catch{}}
+const S={st:null,hist:[],fut:[],view:'map',dayF:'all',daySort:'name',side:'all',group:'all',query:'',issue:null,sel:new Set(),openTable:null,dq:'',sort:{k:'group',d:1},zoom:null,gopen:new Set(),quickGroup:'',quickSide:'bride',mapMode:(window.innerWidth<700?'cards':'plan'),saved:null,saveErr:false,showRemoved:true,D:null,groupList:[]};
+try{const u=JSON.parse(localStorage.getItem(UKEY)||'{}');if(['map','grid','groups','day'].includes(u.view))S.view=u.view;if(u.daySort)S.daySort=u.daySort;if(u.sort&&u.sort.k)S.sort=u.sort;if(typeof u.zoom==='number')S.zoom=u.zoom;if(typeof u.quickGroup==='string')S.quickGroup=u.quickGroup;if(['plan','cards'].includes(u.mapMode))S.mapMode=u.mapMode}catch{}
+function saveUI(){try{localStorage.setItem(UKEY,JSON.stringify({view:S.view,daySort:S.daySort,sort:S.sort,zoom:S.zoom,quickGroup:S.quickGroup,mapMode:S.mapMode}))}catch{}}
 
 const FILE={api:false,saved:0,busy:false,err:'',t:null,dirty:false};
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(S.st));S.saved=Date.now();localStorage.setItem('wn-saved-at',String(S.saved));S.saveErr=false}catch{S.saveErr=true}
@@ -527,10 +614,11 @@ async function initShared(){
    render();return}
   const d=snap.data()||{};SHARED.exists=true;SHARED.waitSeed=false;
   if(snap.metadata&&snap.metadata.hasPendingWrites)return;
-  if(d.rev&&SHARED.mine.has(d.rev)){SHARED.lastRev=d.rev;SHARED.at=d.savedAt||SHARED.at;SHARED.by=d.by||'';if(!cached)SHARED.ready=true;render();return}
-  if(d.rev===SHARED.lastRev){if(!cached){SHARED.ready=true;afterReady(S.st&&(()=>{try{return JSON.parse(String(d.json||'')).sideV!==2}catch{return false}})())}return}
+  if(d.rev&&SHARED.mine.has(d.rev)){if(!SHARED.base)setBaseFrom(d);SHARED.lastRev=d.rev;SHARED.at=d.savedAt||SHARED.at;SHARED.by=d.by||'';if(!cached)SHARED.ready=true;render();return}
+  if(d.rev===SHARED.lastRev){if(!SHARED.base)setBaseFrom(d);if(!cached){SHARED.ready=true;afterReady(S.st&&(()=>{try{return JSON.parse(String(d.json||'')).sideV!==2}catch{return false}})())}return}
   if(SHARED.ready&&(SHARED.dirty||SHARED.writing))return;
   let raw=null,st=null;try{raw=JSON.parse(String(d.json||''));st=parseState(raw)}catch{}
+  if(st)SHARED.base=st;
   const needUp=!!(st&&raw&&raw.sideV!==2);
   if(st){if(JSON.stringify(st)!==JSON.stringify(S.st)){S.hist.push(S.st);if(S.hist.length>200)S.hist.shift();S.fut=[];S.st=st;pruneSel();
     try{localStorage.setItem(KEY,JSON.stringify(S.st));localStorage.setItem('wn-saved-at',String(d.savedAt||Date.now()))}catch{}
@@ -561,10 +649,32 @@ async function whoName(id){if(!id)return 'คนอื่น';if(id===SHARED.me)
  try{const ps=await SHARED.user.profiles([id]);const n=(ps&&ps[id]&&ps[id].name)||'';if(n){SHARED.names[id]=n;render()}return n||'คนอื่น'}catch{return 'คนอื่น'}}
 function pushShared(now){if(!SHARED.ref||SHARED.ro)return;if(!SHARED.ready&&!now)return;if(SHARED.waitSeed)return;
  SHARED.dirty=true;clearTimeout(SHARED.t);SHARED.t=setTimeout(doPush,now?0:700)}
+/* หลายเครื่องแก้พร้อมกัน (วันงาน): ก่อนบันทึก ดึงฉบับล่าสุดมารวม · ช่องที่เครื่องนี้แก้ใช้ของเครื่องนี้ ที่เหลือใช้ของล่าสุด */
+function merge3(base,mine,theirs){
+ if(!base||!theirs)return mine;
+ const J=x=>JSON.stringify(x);const out={...theirs};
+ for(const k of Object.keys(mine)){if(k==='guests')continue;if(k==='inbox'){out.inbox=[...new Set([...(theirs.inbox||[]),...(mine.inbox||[])])].slice(-50);continue}
+  if(J(mine[k])!==J(base[k]))out[k]=mine[k]}
+ const B=new Map(base.guests.map(g=>[g.id,g])),M=new Map(mine.guests.map(g=>[g.id,g])),T=new Map(theirs.guests.map(g=>[g.id,g]));
+ const changed=(a,b)=>J(a)!==J(b);const gs=[];
+ for(const t of theirs.guests){const m=M.get(t.id),b=B.get(t.id);
+  if(m){if(!b){gs.push(m);continue}const r={...t};for(const f of Object.keys(m))if(J(m[f])!==J(b[f]))r[f]=m[f];gs.push(r)}
+  else if(b){if(changed(t,b))gs.push(t)} /* เครื่องนี้ลบไป: ลบด้วย เว้นแต่อีกเครื่องเพิ่งแก้ */
+  else gs.push(t)}
+ for(const m of mine.guests){if(T.has(m.id))continue;const b=B.get(m.id);if(!b||changed(m,b))gs.push(m)}
+ out.guests=gs;
+ /* เลขนำโชคชนกัน (สองเครื่องให้เลขเดียวกัน): คนหลังได้เลขว่าง */
+ const used=new Set();for(const g of out.guests){if(!g.lucky)continue;if(used.has(g.lucky))g.lucky='';else used.add(g.lucky)}
+ return parseState(out)||mine}
+function setBaseFrom(d){try{const st=parseState(JSON.parse(String(d.json||'')));if(st)SHARED.base=st}catch{}}
 async function doPush(){if(SHARED.writing){SHARED.t=setTimeout(doPush,400);return}
- SHARED.writing=true;SHARED.dirty=false;const rev=Date.now().toString(36)+Math.random().toString(36).slice(2,7);SHARED.mine.add(rev);
+ SHARED.writing=true;SHARED.dirty=false;
+ try{const snap=await SHARED.ref.get();if(snap&&snap.exists){const d=snap.data()||{};
+  if(d.rev&&d.rev!==SHARED.lastRev&&!SHARED.mine.has(d.rev)){const theirs=parseState(JSON.parse(String(d.json||'')));
+   if(theirs&&SHARED.base){const merged=merge3(SHARED.base,S.st,theirs);if(JSON.stringify(merged)!==JSON.stringify(S.st)){S.st=merged;try{localStorage.setItem(KEY,JSON.stringify(S.st))}catch{}pruneSel();schedule()}}
+   SHARED.lastRev=d.rev}}}catch{}const rev=Date.now().toString(36)+Math.random().toString(36).slice(2,7);SHARED.mine.add(rev);
  const body={json:JSON.stringify(S.st),savedAt:Date.now(),by:SHARED.me||'',rev,v:1};
- for(let i=0;i<2;i++){try{await SHARED.ref.set(body);SHARED.lastRev=rev;SHARED.at=body.savedAt;SHARED.by=body.by;SHARED.exists=true;SHARED.err='';break}
+ const pushed=S.st;for(let i=0;i<2;i++){try{await SHARED.ref.set(body);SHARED.base=pushed;SHARED.lastRev=rev;SHARED.at=body.savedAt;SHARED.by=body.by;SHARED.exists=true;SHARED.err='';break}
   catch(e){const c=e&&e.code;if(c==='unavailable'&&i===0){await new Promise(r=>setTimeout(r,600+Math.random()*600));continue}
    if(c==='invalid_argument'||c==='not_granted'){SHARED.ro=true;SHARED.err=''}else SHARED.err=c==='quota_exceeded'?'พื้นที่ข้อมูลออนไลน์เต็ม':'บันทึกออนไลน์ไม่สำเร็จ · ลองอีกครั้ง';break}}
  SHARED.writing=false;if(SHARED.dirty)SHARED.t=setTimeout(doPush,300);render()}
@@ -624,7 +734,7 @@ function match(g,D){
   if(i==='note'&&!g.note)return false;
   if(i==='noreal'&&(g.real||g.removed))return false;}
  const q=S.query.trim().toLowerCase();if(!q)return true;
- return [g.name,g.real,g.group,tlabel(g),g.side==='bride'?'เจ้าสาว':'เจ้าบ่าว',g.note].join(' ').toLowerCase().includes(q);
+ return [g.name,g.real,g.group,tlabel(g),g.side==='bride'?'เจ้าสาว':'เจ้าบ่าว',g.note,g.lucky,g.seat?'ที่นั่ง '+g.seat:''].join(' ').toLowerCase().includes(q);
 }
 function hl(s){const q=S.query.trim();if(!q)return esc(s);const i=s.toLowerCase().indexOf(q.toLowerCase());if(i<0)return esc(s);return esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length))}
 
@@ -785,7 +895,7 @@ function render(){
  raf=0;setLayout(!!S.st.extra5);const D=derive();S.D=D;S.groupList=D.groups.map(g=>g.name);
  const ae=document.activeElement;const fk=ae&&app.contains(ae)&&ae.dataset?ae.dataset.fk:null;let ss=null,se=null;try{ss=ae.selectionStart;se=ae.selectionEnd}catch{}
  const scroll={};app.querySelectorAll('[data-sk]').forEach(el=>scroll[el.dataset.sk]=[el.scrollTop,el.scrollLeft]);const wy=window.scrollY;
- app.innerHTML=topHTML()+statsHTML(D)+issuesHTML(D)+toolbarHTML(D)+`<div class="main">${S.view==='map'?mapViewHTML(D):S.view==='grid'?gridHTML(D):groupsHTML(D)}</div>`+bulkHTML(D);
+ app.innerHTML=topHTML()+(S.view==='day'?'':statsHTML(D)+issuesHTML(D))+toolbarHTML(D)+`<div class="main">${S.view==='map'?mapViewHTML(D):S.view==='grid'?gridHTML(D):S.view==='day'?dayHTML(D):groupsHTML(D)}</div>`+(S.view==='day'?'':bulkHTML(D));
  document.body.classList.toggle('has-bulk',S.sel.size>0);
  document.getElementById('dl-groups').innerHTML=D.groupNames.map(g=>`<option value="${esc(g)}">`).join('');
  app.querySelectorAll('[data-sk]').forEach(el=>{const v=scroll[el.dataset.sk];if(v){el.scrollTop=v[0];el.scrollLeft=v[1]}});
@@ -834,17 +944,18 @@ function issuesHTML(D){
 }
 function toolbarHTML(D){
  const segS=[['all','ทั้งสองฝั่ง'],['bride','เจ้าสาว'],['groom','เจ้าบ่าว']].map(([v,t])=>`<button class="${S.side===v?'on':''}" data-act="side" data-v="${v}">${t}</button>`).join('');
- const segV=[['map','🗺 ผังโต๊ะ'],['grid','▦ ตาราง'],['groups','◎ ตามกลุ่ม']].map(([v,t])=>`<button class="${S.view===v?'on':''}" data-act="view" data-v="${v}">${t}</button>`).join('');
+ const segV=[['map','🗺 ผังโต๊ะ'],['grid','▦ ตาราง'],['groups','◎ ตามกลุ่ม'],['day','🎉 วันงาน']].map(([v,t])=>`<button class="${S.view===v?'on':''}" data-act="view" data-v="${v}">${t}</button>`).join('');
  const gopts=`<option value="all">ทุกกลุ่ม</option>`+D.groupNames.map(g=>`<option value="${esc(g)}"${S.group===g?' selected':''}>${esc(g)}</option>`).join('');
  const fa=filterActive();const n=fa?S.st.guests.filter(g=>match(g,D)):null;
  const hint=fa?`<span>ตรงกัน <b>${n.length}</b> รายการ · ${sumP(n.filter(g=>!g.removed))} คน</span><button class="linkbtn" data-act="select-matched">เลือกทั้งหมดที่ตรง</button><button class="linkbtn" data-act="clear-filters">ล้างตัวกรอง</button>`
   :S.view==='map'?`<span>👆 <b>ทีละคน</b>: ลากชื่อ หรือแตะชื่อแล้วแตะโต๊ะ · <b>ทั้งแกงค์</b>: ลากป้ายกลุ่มใต้โต๊ะ หรือหัวกลุ่มในรายการ «ยังไม่จัดโต๊ะ» · ดับเบิลคลิกชื่อเพื่อแก้ไข · แตะโต๊ะเพื่อดูรายชื่อเต็ม</span>`
+  :S.view==='day'?`<span>แตะ <b>มาถึง</b> เมื่อแขกลงทะเบียน · ค้นด้วยชื่อ โต๊ะ หรือเลขนำโชค · หลายเครื่องใช้พร้อมกันได้</span>`
   :S.view==='grid'?`<span>แก้ในช่องได้เลย บันทึกทันที · ติ๊กหลายแถวแล้วย้ายพร้อมกันจากแถบด้านล่าง · แถวล่างสุดพิมพ์ชื่อแล้ว Enter เพื่อเพิ่มเร็ว</span>`
   :`<span>ดูยอดรายกลุ่ม · เลือกทั้งกลุ่มแล้วย้ายทีเดียว · จัดที่ว่างให้ทั้งกลุ่มอัตโนมัติ</span>`;
  return `<section class="toolbar"><div class="seg light">${segV}</div><div class="seg">${segS}</div>
  <div class="search"><span class="mg">⌕</span><input data-inp="search" data-fk="search" value="${esc(S.query)}" placeholder="ค้นชื่อ กลุ่ม โต๊ะ หรือหมายเหตุ  (กด / )" aria-label="ค้นหารายชื่อ">${S.query?'<button class="icon x" data-act="clear-q" title="ล้าง">✕</button>':''}</div>
  <select class="sel" data-chg="group" aria-label="กรองกลุ่ม">${gopts}</select>
- <button class="btn primary" data-act="add">＋ เพิ่มแขก</button><button class="btn soft" data-act="bulkadd">☰ เพิ่มหลายคน</button><button class="btn" data-act="auto">✨ จัดตามกลุ่ม</button></section>
+ ${S.view==='day'?'':`<button class="btn primary" data-act="add">＋ เพิ่มแขก</button><button class="btn soft" data-act="bulkadd">☰ เพิ่มหลายคน</button><button class="btn" data-act="auto">✨ จัดตามกลุ่ม</button>`}</section>
  <div class="hintline">${hint}<span class="sp" style="flex:1"></span><span class="lg hide-sm"><span class="sw g"></span>เจ้าบ่าว (ซ้าย)</span><span class="lg hide-sm"><span class="sw"></span>เจ้าสาว (ขวา)</span></div>`;
 }
 
@@ -947,6 +1058,109 @@ function gridHTML(D){
  return `<div class="gridwrap" data-sk="grid"><table class="grid"><thead><tr><th><input type="checkbox" data-chg="grid-all" ${allSel?'checked':''} title="เลือกทุกแถวที่แสดง"></th>${th('name','ชื่อ')}${th('real','ชื่อจริง')}${th('group','กลุ่ม')}${th('side','ฝั่ง')}<th title="คนในชื่อ">คน</th><th title="ผู้ติดตาม">+ติดตาม</th><th title="เด็กที่นับ">เด็ก</th><th title="เด็กที่ตัดออก ไม่นับในยอด">ตัดเด็ก</th>${th('ppl','รวม')}${th('table','โต๊ะ')}${th('note','หมายเหตุ')}<th></th></tr></thead>
  <tbody>${body||`<tr><td colspan="13" class="emptytxt" style="padding:16px">ไม่มีรายชื่อที่ตรงตัวกรอง</td></tr>`}</tbody><tfoot>${quick}</tfoot></table></div>`;
 }
+
+/* --- day-of view (วันงาน): ลงทะเบียน · ของชำร่วย · ที่นั่ง · เลขนำโชค · สายรัดข้อมือ --- */
+const hmT=t=>new Date(t).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+const favName=id=>{const f=S.st&&S.st.favorTypes.find(x=>x.id===id);return f?f.name:''};
+function dayBase(D){return S.st.guests.filter(g=>!g.removed&&match(g,D))}
+const DAYF=[['all','ทั้งหมด',()=>true],['notyet','ยังไม่มา',g=>!g.arrived],['here','มาถึงแล้ว',g=>!!g.arrived],['nofav','มาแล้ว ยังไม่รับของ',g=>g.arrived&&!g.favorGot],['nolucky','ยังไม่มีเลข',g=>!g.lucky],['notable','ยังไม่มีโต๊ะ',g=>!g.table]];
+function dayRows(D){
+ const f=(DAYF.find(x=>x[0]===S.dayF)||DAYF[0])[2];const rows=dayBase(D).filter(f);
+ const byName=(a,b)=>thCmp(sortName(a.name),sortName(b.name));
+ const cmp=S.daySort==='table'?(a,b)=>tord(a.table,a.removed)-tord(b.table,b.removed)||(parseInt(a.seat)||99)-(parseInt(b.seat)||99)||byName(a,b)
+  :S.daySort==='lucky'?(a,b)=>(a.lucky||'z').localeCompare(b.lucky||'z')||byName(a,b)
+  :S.daySort==='arrived'?(a,b)=>(b.arrived||0)-(a.arrived||0)||byName(a,b):byName;
+ return rows.sort(cmp)}
+function dayStats(){
+ const act=S.st.guests.filter(g=>!g.removed),here=act.filter(g=>g.arrived);
+ const fav=S.st.favorTypes.map(t=>{const as=act.filter(g=>g.favor===t.id);return{...t,assigned:as.length,got:as.filter(g=>g.favorGot).length}});
+ const bands=BANDS.map(b=>{const l=act.filter(g=>g.band===b.v);return{...b,n:l.reduce((a,g)=>a+adults(g),0)}});
+ return{act,here,fav,noFav:act.filter(g=>!g.favor).length,bands,lucky:act.filter(g=>g.lucky).length}}
+function dayHTML(D){
+ const st=dayStats(),P=sumP(st.act),HP=sumP(st.here),base=dayBase(D),rows=dayRows(D);
+ const favCards=st.fav.map(f=>`<div class="dstat"><div class="k">🎁 ${esc(f.name)}</div><div class="v num">${f.got}<small>/${f.assigned}</small></div><div class="s ${f.assigned>f.stock?'danger':''}">แจกแล้ว/กำหนดแล้ว · มี ${f.stock}${f.assigned>f.stock?` · <b>เกิน ${f.assigned-f.stock}</b>`:` · เหลือ ${f.stock-f.assigned}`}</div></div>`).join('');
+ const stats=`<section class="dstats">
+  <div class="dstat hero"><div class="k">มาถึงแล้ว</div><div class="v num">${HP}<small>/${P} คน</small></div><div class="meter"><i style="width:${P?HP/P*100:0}%;background:var(--plum)"></i></div><div class="s">${st.here.length}/${st.act.length} รายชื่อ</div></div>
+  ${favCards}<div class="dstat"><div class="k">🎁 ยังไม่กำหนดของ</div><div class="v num">${st.noFav}<small> รายชื่อ</small></div><div class="s"><button class="linkbtn" data-act="fav-types">⚙ แก้ชนิด/จำนวนของชำร่วย</button></div></div>
+  <div class="dstat"><div class="k">🎟 เลขนำโชค</div><div class="v num">${st.lucky}<small>/${st.act.length}</small></div><div class="s">คูปองเปล่าสำรอง ${S.st.luckySpare.length} ใบ</div></div>
+  <div class="dstat"><div class="k">สายรัดข้อมือ (ผู้ใหญ่)</div><div class="bandsum">${st.bands.map(b=>`<span><i style="background:${b.c}"></i>${b.name} <b class="num">${b.n}</b></span>`).join('')}</div><div class="s">เด็กไม่ต้องใส่</div></div></section>`;
+ const tools=`<div class="dtools"><button class="btn sm" data-act="lucky-gen">🎟 ออกเลขนำโชค</button><button class="btn sm" data-act="coupons">🖨 พิมพ์คูปองเลขนำโชค</button><button class="btn sm" data-act="export-draw" title="เฉพาะคนที่มาถึงแล้วและมีเลข">⤓ รายชื่อลุ้นรางวัล</button><button class="btn sm" data-act="fav-types">⚙ ของชำร่วย</button>
+  <span class="sp"></span><label class="dsel">เรียง <select data-chg="day-sort" data-fk="day-sort">${[['name','ชื่อ ก–ฮ'],['table','โต๊ะ / ที่นั่ง'],['lucky','เลขนำโชค'],['arrived','มาถึงล่าสุด']].map(([v,t])=>`<option value="${v}"${S.daySort===v?' selected':''}>${t}</option>`).join('')}</select></label></div>
+  <div class="dchips">${DAYF.map(([v,t,f])=>`<button class="chip ${S.dayF===v?'on':''}" data-act="day-f" data-v="${v}">${t} <b>${base.filter(f).length}</b></button>`).join('')}
+  <span class="sp"></span><label class="dsel">ตั้งของชำร่วยให้ ${rows.length} รายชื่อที่แสดง <select data-chg="day-setfav" data-fk="day-setfav"><option value="">เลือก…</option>${S.st.favorTypes.map(f=>`<option value="${esc(f.id)}">${esc(f.name)}</option>`).join('')}<option value="none">— ไม่มี</option></select></label></div>`;
+ const fopts=g=>`<option value="">— ของชำร่วย</option>`+S.st.favorTypes.map(f=>`<option value="${esc(f.id)}"${g.favor===f.id?' selected':''}>${esc(f.name)}</option>`).join('')+(g.favor&&!favName(g.favor)?`<option value="${esc(g.favor)}" selected>(ชนิดที่ลบไปแล้ว)</option>`:'');
+ const body=rows.map(g=>{const tv=g.table||'unassigned';const sub=[g.real,g.group,sideTH(g.side)].filter(Boolean).map(esc).join(' · ');
+  return `<tr class="drow ${g.side} ${g.arrived?'here':''}">
+  <td class="c-in"><button class="inbtn ${g.arrived?'on':''}" data-act="arrive" data-gid="${g.id}" title="${g.arrived?'แตะเพื่อยกเลิก':'แขกลงทะเบียนแล้ว'}">${g.arrived?`✓ มาแล้ว <small>${hmT(g.arrived)}</small>`:'มาถึง'}</button></td>
+  <td class="c-name"><b>${hl(g.name)}</b>${people(g)>1?` <span class="ppl">${people(g)} คน</span>`:''}<small>${sub}</small></td>
+  <td class="c-tbl"><span class="lb">โต๊ะ</span><select class="cell" data-chg="cell" data-f="table" data-gid="${g.id}" data-fk="d-${g.id}-table">${tableOptions(D,tv,people(g),g.id,true)}</select></td>
+  <td class="c-seat"><span class="lb">ที่นั่ง</span><input class="cell n" data-chg="cell" data-f="seat" data-gid="${g.id}" data-fk="d-${g.id}-seat" value="${esc(g.seat)}" placeholder="—" maxlength="12"></td>
+  <td class="c-fav"><select class="cell" data-chg="cell" data-f="favor" data-gid="${g.id}" data-fk="d-${g.id}-favor">${fopts(g)}</select><button class="gotbtn ${g.favorGot?'on':''}" data-act="favgot" data-gid="${g.id}" title="รับของชำร่วยแล้ว">${g.favorGot?'✓ รับแล้ว':'ยังไม่รับ'}</button></td>
+  <td class="c-lucky"><span class="lb">เลข</span><input class="cell n lucky" data-chg="cell" data-f="lucky" data-gid="${g.id}" data-fk="d-${g.id}-lucky" value="${esc(g.lucky)}" placeholder="—" inputmode="numeric" maxlength="3"></td>
+  <td class="c-band">${BANDS.map(b=>`<button class="bd ${g.band===b.v?'on':''}" style="--bc:${b.c}" data-act="band" data-v="${b.v}" data-gid="${g.id}" title="${b.name} · ${esc(b.label)} (${b.en})">${b.v==='G'?'โสด':b.v==='P'?'มีคู่':'คุยๆ'}</button>`).join('')}</td>
+  <td class="c-note"><input class="cell" data-chg="cell" data-f="note" data-gid="${g.id}" data-fk="d-${g.id}-note" value="${esc(g.note)}" placeholder="หมายเหตุ"></td></tr>`}).join('');
+ const qs=S.side!=='all'?S.side:S.quickSide;
+ const walk=`<div class="walkin"><b>＋ แขกหน้างาน</b><input data-quick="walkin" data-fk="walkin" placeholder="พิมพ์ชื่อแล้วกด Enter · เช่น  พี่ต้น +1"><select data-chg="quick-side" data-fk="walk-side" ${S.side!=='all'?'disabled':''}><option value="bride"${qs==='bride'?' selected':''}>ฝั่งเจ้าสาว</option><option value="groom"${qs==='groom'?' selected':''}>ฝั่งเจ้าบ่าว</option></select><small>บันทึกเป็น «มาถึงแล้ว» ทันที แล้วเลือกโต๊ะ/ใส่เลขจากคูปองเปล่าในแถวได้</small></div>`;
+ return `<div class="daywrap" data-sk="day">${stats}${tools}${walk}<table class="dgrid"><thead><tr><th>ลงทะเบียน</th><th>ชื่อ</th><th>โต๊ะ</th><th>ที่นั่ง</th><th>ของชำร่วย</th><th>เลขนำโชค</th><th>สายรัดข้อมือ</th><th>หมายเหตุ</th></tr></thead>
+ <tbody>${body||`<tr><td colspan="8" class="emptytxt" style="padding:16px">ไม่มีรายชื่อที่ตรงตัวกรอง</td></tr>`}</tbody></table></div>`;
+}
+function openFavorTypes(){
+ let list=S.st.favorTypes.map(x=>({...x}));
+ const used=id=>S.st.guests.filter(g=>g.favor===id).length;
+ const m=openModal(`<div class="dlg"><h2>🎁 ของชำร่วย</h2><p class="desc">ชื่อของและจำนวนที่มี · นับ 1 ชิ้นต่อรายชื่อ · แต่ละรายชื่อเลือกของได้ 1 แบบในแท็บวันงาน</p><div class="favlist"></div>
+ <button class="btn sm" data-add>＋ เพิ่มชนิด</button><div class="foot"><span class="sp"></span><button class="btn" data-m="close">ยกเลิก</button><button class="btn primary" data-ok>บันทึก</button></div></div>`);
+ const box=m.querySelector('.favlist');
+ const draw=()=>{box.innerHTML=list.map((f,i)=>`<div class="favrow"><input data-i="${i}" data-k="name" value="${esc(f.name)}" placeholder="ชื่อของชำร่วย"><label>มี <input data-i="${i}" data-k="stock" type="number" min="0" inputmode="numeric" value="${f.stock}"> ชิ้น</label><small>${used(f.id)} รายชื่อ</small><button class="icon" data-del="${i}" title="ลบ">🗑</button></div>`).join('')||'<p class="emptytxt">ยังไม่มีชนิดของชำร่วย</p>'};
+ draw();
+ box.addEventListener('input',e=>{const t=e.target;if(t.dataset.i==null)return;const f=list[+t.dataset.i];if(t.dataset.k==='stock')f.stock=clamp(t.value,0,5000,0);else f.name=t.value});
+ box.addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;list.splice(+b.dataset.del,1);draw()});
+ m.querySelector('[data-add]').onclick=()=>{const ids=new Set(list.map(x=>x.id).concat(S.st.favorTypes.map(x=>x.id)));let id='a';for(const c of 'abcdefghijklmnopqrstuvwxyz'){if(!ids.has(c)){id=c;break}}list.push({id,name:'',stock:0});draw();box.querySelector('.favrow:last-child input').focus()};
+ m.querySelector('[data-ok]').onclick=()=>{const keep=list.filter(f=>f.name.trim()).map(f=>({...f,name:f.name.trim()}));const ids=new Set(keep.map(f=>f.id));
+  const lost=S.st.guests.filter(g=>g.favor&&!ids.has(g.favor)).length;closeModal();
+  commit({...S.st,favorTypes:keep,guests:S.st.guests.map(g=>g.favor&&!ids.has(g.favor)?{...g,favor:'',favorGot:false}:g)},`บันทึกของชำร่วย ${keep.length} ชนิด${lost?` · ล้างของ ${lost} รายชื่อที่ใช้ชนิดที่ลบ`:''}`)};
+}
+/* เลขนำโชค: สุ่มด้วย crypto · จัดเป็นชุด สองหลักแรกเหมือนกันชุดละ ~8 เลข (ตอนลูกสุดท้ายยังมีคนลุ้น) */
+function rndInt(n){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}
+function shuffleA(a){for(let i=a.length-1;i>0;i--){const j=rndInt(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function usedLucky(st){return new Set([...st.guests.map(g=>g.lucky).filter(Boolean),...st.luckySpare])}
+function newLucky(n,st){
+ const used=usedLucky(st),cnt=new Map(),PER=8,out=[];for(const x of used)cnt.set(x.slice(0,2),(cnt.get(x.slice(0,2))||0)+1);
+ const pre=[...shuffleA([...cnt.keys()].filter(p=>cnt.get(p)<PER)),...shuffleA([...Array(100)].map((_,i)=>String(i).padStart(2,'0')).filter(p=>!cnt.has(p)))];
+ for(const p of pre){if(out.length>=n)break;const free=shuffleA([...'0123456789'].map(d=>p+d).filter(x=>!used.has(x)));const k=Math.min(PER-(cnt.get(p)||0),free.length,n-out.length);for(let i=0;i<k;i++){used.add(free[i]);out.push(free[i])}}
+ if(out.length<n){const all=shuffleA([...Array(1000)].map((_,i)=>String(i).padStart(3,'0')).filter(x=>!used.has(x)));while(out.length<n&&all.length){const x=all.pop();used.add(x);out.push(x)}}
+ return shuffleA(out)}
+function luckyGen(){
+ const need=S.st.guests.filter(g=>!g.removed&&!g.lucky);if(!need.length){toast('ทุกรายชื่อมีเลขนำโชคแล้ว');return}
+ confirmBox('ออกเลขนำโชค?',`ให้เลข 3 หลักกับ <b>${need.length}</b> รายชื่อที่ยังไม่มีเลข (1 เลขต่อรายชื่อ) · คนที่มีเลขแล้วได้เลขเดิม<br>เลขเป็นชุด สองหลักแรกเหมือนกันชุดละ ~8 เลข ตอนจับบนเวทีลูกสุดท้ายจะยังมีคนลุ้นหลายคน`,'ออกเลข',false,()=>{
+  const nums=newLucky(need.length,S.st);const map=new Map(need.map((g,i)=>[g.id,nums[i]||'']));
+  commit(withGuests(gs=>gs.map(g=>map.has(g.id)?{...g,lucky:map.get(g.id)}:g)),`ออกเลขนำโชคให้ ${need.length} รายชื่อแล้ว`)})}
+function couponCard(n,g){const t=g&&g.table?TBL.get(g.table).label:'';
+ return `<div class="cp${g?'':' blank'}"><img class="cpwn" src="/assets/img/wn-monogram.svg" alt="WN"><div class="cpk">LUCKY NUMBER · เลขนำโชค</div><div class="cpn">${n}</div>
+ ${g?`<div class="cpname">${esc(g.name)}</div><div class="cpt">${t?esc(t):'&nbsp;'}${g.seat?' · ที่นั่ง '+esc(g.seat):''}</div>`:`<div class="cpname line">ชื่อ</div><div class="cpt line">โต๊ะ</div>`}
+ <div class="cpf">เก็บคูปองไว้ลุ้นรางวัลบนเวที · 16.01.2027</div></div>`}
+function openCoupons(){
+ const all=S.st.guests.filter(g=>!g.removed&&g.lucky),shown=dayRows(S.D).filter(g=>g.lucky),noNum=S.st.guests.filter(g=>!g.removed&&!g.lucky).length;
+ const m=openModal(`<div class="dlg"><h2>🖨 พิมพ์คูปองเลขนำโชค</h2><p class="desc">A4 หน้าละ 18 ใบ (6.2 × 4.5 ซม.) มีเส้นประให้ตัด · แจกที่โต๊ะลงทะเบียนพร้อมสายรัดข้อมือ${noNum?` · <b style="color:var(--warn)">ยังไม่มีเลข ${noNum} รายชื่อ</b> กด «ออกเลขนำโชค» ก่อน`:''}</p>
+ <label class="opt"><input type="radio" name="cw" value="all" checked><span><b>ทุกรายชื่อที่มีเลข</b><small>${all.length} ใบ</small></span></label>
+ <label class="opt"><input type="radio" name="cw" value="shown"><span><b>เฉพาะที่แสดงในตารางตอนนี้</b><small>${shown.length} ใบ · ตามตัวกรอง/การค้นหา</small></span></label>
+ <label class="opt"><input type="radio" name="cw" value="none"><span><b>เฉพาะคูปองเปล่า</b><small>ไม่มีชื่อ</small></span></label>
+ <div class="row2"><label class="fld"><span>คูปองเปล่า (แขกหน้างาน)</span><input type="number" name="blank" min="0" max="300" value="${Math.max(30,S.st.luckySpare.length)}" inputmode="numeric"></label>
+ <label class="fld"><span>เรียงคูปองชื่อ</span><select name="ord"><option value="name">ชื่อ ก–ฮ (หาง่ายที่โต๊ะลงทะเบียน)</option><option value="table">โต๊ะ</option></select></label></div>
+ <p class="desc" style="margin:0">คูปองเปล่าใช้เลขที่จองไว้ ไม่ซ้ำใคร · ตอนแขกหน้างานมา พิมพ์ชื่อในช่อง «＋ แขกหน้างาน» แล้วใส่เลขจากคูปองในแถวของเขา</p>
+ <div class="foot"><span class="sp"></span><button class="btn" data-m="close">ยกเลิก</button><button class="btn primary" data-ok>พิมพ์</button></div></div>`);
+ m.querySelector('[data-ok]').onclick=()=>{const w=m.querySelector('input[name=cw]:checked').value,nb=clamp(m.querySelector('[name=blank]').value,0,300,0),ord=m.querySelector('[name=ord]').value;closeModal();
+  let spare=[...S.st.luckySpare];if(spare.length<nb){const add=newLucky(nb-spare.length,S.st);spare=[...spare,...add];commit({...S.st,luckySpare:spare},`จองเลขสำหรับคูปองเปล่า ${add.length} เลข`)}
+  let gs=w==='all'?all:w==='shown'?shown:[];gs=[...gs].sort(ord==='table'?(a,b)=>tord(a.table,a.removed)-tord(b.table,b.removed)||thCmp(sortName(a.name),sortName(b.name)):(a,b)=>thCmp(sortName(a.name),sortName(b.name)));
+  const cards=[...gs.map(g=>couponCard(g.lucky,g)),...spare.slice(0,nb).sort().map(n=>couponCard(n,null))];
+  if(!cards.length){toast('ไม่มีคูปองให้พิมพ์');return}
+  doPrint('coupon',`<div class="cpwrap">${cards.join('')}</div>`)};
+}
+function exportDraw(){
+ const gs=S.st.guests.filter(g=>!g.removed&&g.arrived&&g.lucky).sort((a,b)=>a.lucky.localeCompare(b.lucky));
+ if(!gs.length){toast('ยังไม่มีคนที่มาถึงแล้วและมีเลข',{kind:'warn'});return}
+ const rows=gs.map(g=>[`'${g.lucky}`,g.name,g.real||'',sideTH(g.side),tlabel(g),g.seat||'',g.band?BANDMAP.get(g.band).name:'',hmT(g.arrived)]);
+ const d=new Date();download(`รายชื่อลุ้นรางวัล-${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}.csv`,'\ufeff'+[['เลขนำโชค','ชื่อ','ชื่อจริง','ฝั่ง','โต๊ะ','ที่นั่ง','สายรัด','มาถึง'],...rows].map(r=>r.map(csvCell).join(',')).join('\n')+'\n','text/csv;charset=utf-8');
+ toast(`รายชื่อลุ้นรางวัล ${gs.length} รายชื่อ (เฉพาะคนที่มาถึงแล้ว)`)}
 
 /* --- groups view --- */
 function groupsHTML(D){
@@ -1110,8 +1324,8 @@ function export3D(){const D=derive();const lab=t=>t.kind==='long'?`Long ${t.id}`
  const tables=TABLES.map(t=>{const gs=D.byTable.get(t.id);const m=new Map();for(const g of gs)m.set(g.group,(m.get(g.group)||0)+people(g));return{id:t.id,label:lab(t),kind:t.kind,side:t.side,cap:t.capacity,used:D.load.get(t.id),extra:t.extra,groups:[...m],guests:gs.map(g=>({name:g.name,real:g.real||'',group:g.group,people:people(g)}))}});
  const um=new Map();for(const g of D.unassigned)um.set(g.group,(um.get(g.group)||0)+people(g));
  download('seating-3d.json',JSON.stringify({generatedAt:new Date().toISOString(),totalTables:TABLES.filter(t=>t.kind!=='long').length,extra5:!!S.st.extra5,tables,unassigned:[...um],unassignedP:sumP(D.unassigned)},null,1),'application/json')}
-function csvText(){const rows=S.st.guests.map((g,i)=>({g,i})).sort((a,b)=>tord(a.g.table,a.g.removed)-tord(b.g.table,b.g.removed)||a.i-b.i).map(({g})=>[sideTH(g.side),g.group,g.name,g.real||'',g.base,g.plus,g.kids,g.kidsCut,people(g),tlabel(g),g.removed?'ตัดออก':g.table?'จัดโต๊ะแล้ว':'ยังไม่จัดโต๊ะ',g.note||'']);
- return '﻿'+[['ฝั่ง','กลุ่ม','ชื่อ','ชื่อจริง','คนในชื่อ','ผู้ติดตาม','เด็กที่นับ','เด็กที่ตัดออก','จำนวนคน','โต๊ะ','สถานะ','หมายเหตุ'],...rows].map(r=>r.map(csvCell).join(',')).join('\n')+'\n'}
+function csvText(){const rows=S.st.guests.map((g,i)=>({g,i})).sort((a,b)=>tord(a.g.table,a.g.removed)-tord(b.g.table,b.g.removed)||a.i-b.i).map(({g})=>[sideTH(g.side),g.group,g.name,g.real||'',g.base,g.plus,g.kids,g.kidsCut,people(g),tlabel(g),g.removed?'ตัดออก':g.table?'จัดโต๊ะแล้ว':'ยังไม่จัดโต๊ะ',g.note||'',g.seat||'',favName(g.favor),g.favorGot?'รับแล้ว':'',g.lucky?`'${g.lucky}`:'',g.band?BANDMAP.get(g.band).name:'',g.arrived?hmT(g.arrived):'']);
+ return '﻿'+[['ฝั่ง','กลุ่ม','ชื่อ','ชื่อจริง','คนในชื่อ','ผู้ติดตาม','เด็กที่นับ','เด็กที่ตัดออก','จำนวนคน','โต๊ะ','สถานะ','หมายเหตุ','ที่นั่ง','ของชำร่วย','รับของแล้ว','เลขนำโชค','สายรัดข้อมือ','มาถึง'],...rows].map(r=>r.map(csvCell).join(',')).join('\n')+'\n'}
 function exportCSV(){download('ที่นั่ง-วนิดา-ณัฐกรณ์.csv',csvText(),'text/csv;charset=utf-8')}
 function parseCSV(text){text=text.replace(/^﻿/,'');const delim=(text.split('\n')[0].match(/\t/g)||[]).length>(text.split('\n')[0].match(/,/g)||[]).length?'\t':',';
  const rows=[];let row=[],cur='',q=false;for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c==='"'){if(text[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}else if(c==='"')q=true;else if(c===delim){row.push(cur);cur=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cur);rows.push(row);row=[];cur=''}else cur+=c}
@@ -1179,10 +1393,11 @@ function printTableHTML(){const D=derive();const st=S.st;
  <section><h2>ยังไม่จัดโต๊ะ · ${sumP(D.unassigned)} คน</h2>${tbl(D.unassigned)}</section><p style="font-size:9pt;color:#666">โต๊ะที่ว่างทั้งโต๊ะ: ${TABLES.filter(t=>!D.byTable.get(t.id).length).map(t=>t.short).join(', ')||'—'}</p>`}
 function printNameHTML(){const gs=S.st.guests.filter(g=>!g.removed).sort((a,b)=>thCmp(a.name.replace(/^(คุณ|พี่|น้อง|น้า|ลุง|ป้า|ยาย|ตา|แม่|พ่อ|อ้าย|นพ\.|ทพญ\.|ผศ\.|รศ\.|ดร\.|ภก\.|ภญ\.|นาย|นาง|นางสาว)\s*/,''),b.name.replace(/^(คุณ|พี่|น้อง|น้า|ลุง|ป้า|ยาย|ตา|แม่|พ่อ|อ้าย|นพ\.|ทพญ\.|ผศ\.|รศ\.|ดร\.|ภก\.|ภญ\.|นาย|นาง|นางสาว)\s*/,'')));
  return `<p class="eyebrow">WANIDA &amp; NATTAKORN · 16 JANUARY 2027</p><h1>หาโต๊ะของคุณ · Find your table</h1><p>เรียงตามชื่อ (ไม่นับคำนำหน้า เช่น พี่ คุณ น้า) · ${gs.length} รายการ</p><div class="cols2">${gs.map(g=>`<div class="ln"><span>${esc(g.name)}${g.real?` <small>(${esc(g.real)})</small>`:''}</span><b>${esc(g.table?TBL.get(g.table).label:'—')}</b></div>`).join('')}</div>`}
-function doPrint(mode){const body=mode==='name'?printNameHTML():printTableHTML();
+function doPrint(mode,html){const body=html||(mode==='name'?printNameHTML():printTableHTML());
  if(_dl){const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n').replace(/#print\{display:none\}/,'');
-  download(mode==='name'?'รายชื่อเรียงตามชื่อ.html':'รายชื่อตามโต๊ะ.html','<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>พิมพ์รายชื่อ</title><style>'+css+' #print{display:block}</style></head><body><div id="print">'+body+'</div><script>setTimeout(()=>print(),300)<\/script></body></html>','text/html');return}
- document.getElementById('print').innerHTML=body;setTimeout(()=>window.print(),50)}
+  download(mode==='coupon'?'คูปองเลขนำโชค.html':mode==='name'?'รายชื่อเรียงตามชื่อ.html':'รายชื่อตามโต๊ะ.html','<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>พิมพ์รายชื่อ</title><style>'+css+' #print{display:block}</style></head><body><div id="print">'+body+'</div><script>setTimeout(()=>print(),300)<\/script></body></html>','text/html');return}
+ const pr=document.getElementById('print');pr.innerHTML=body;const imgs=[...pr.querySelectorAll('img')];
+ Promise.race([Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))),new Promise(r=>setTimeout(r,2500))]).then(()=>setTimeout(()=>window.print(),50))}
 
 function openHelp(){openModal(`<div class="dlg"><h2>วิธีใช้แบบเร็ว</h2>
  <p style="margin:0">• <b>ย้ายโต๊ะ</b> — แตะชื่อ (เลือกได้หลายคน) แล้วแตะโต๊ะ หรือลากไปวาง · ในรายการ «ยังไม่จัดโต๊ะ» แตะหัวข้อกลุ่มเพื่อเลือกทั้งกลุ่ม<br>
@@ -1216,6 +1431,14 @@ app.addEventListener('click',e=>{
   case 'undo':undo();break;case 'redo':redo();break;
   case 'side':S.side=v;schedule();break;
   case 'view':S.view=v;saveUI();schedule();break;
+  case 'day-f':S.dayF=v;schedule();break;
+  case 'arrive':{const g=getG(el.dataset.gid);if(!g)break;const on=!g.arrived;commit(withGuests(gs=>gs.map(x=>x.id===g.id?{...x,arrived:on?Date.now():0}:x)),on?`«${g.name}» มาถึงแล้ว${g.table?' · '+TBL.get(g.table).label:''}${g.lucky?' · เลข '+g.lucky:''}`:`ยกเลิก «${g.name}» มาถึง`);break}
+  case 'favgot':{const g=getG(el.dataset.gid);if(!g)break;commit(withGuests(gs=>gs.map(x=>x.id===g.id?{...x,favorGot:!x.favorGot}:x)),`«${g.name}» ${g.favorGot?'ยังไม่ได้รับ':'รับ'}ของชำร่วยแล้ว`);break}
+  case 'band':{const g=getG(el.dataset.gid);if(!g)break;const nb=g.band===v?'':v;commit(withGuests(gs=>gs.map(x=>x.id===g.id?{...x,band:nb}:x)),nb?`«${g.name}» สาย${BANDMAP.get(nb).name} · ${BANDMAP.get(nb).label}`:`ล้างสายรัด «${g.name}»`);break}
+  case 'fav-types':openFavorTypes();break;
+  case 'lucky-gen':luckyGen();break;
+  case 'coupons':openCoupons();break;
+  case 'export-draw':exportDraw();break;
   case 'issue':S.issue=S.issue===v?null:v;if(S.issue==='over'&&S.view!=='map'){}schedule();break;
   case 'clear-q':S.query='';schedule();break;
   case 'clear-filters':S.query='';S.side='all';S.group='all';S.issue=null;schedule();break;
@@ -1274,15 +1497,24 @@ app.addEventListener('change',e=>{const t=e.target,c=t.dataset.chg;if(!c)return;
  else if(c==='grid-all'){const D=S.D;const ids=S.st.guests.filter(g=>match(g,D)).map(g=>g.id);ids.forEach(id=>t.checked?S.sel.add(id):S.sel.delete(id));schedule()}
  else if(c==='quick-group'){S.quickGroup=t.value.trim();saveUI()}
  else if(c==='quick-side'){S.quickSide=t.value}
+ else if(c==='day-setfav'){const v=t.value;t.value='';if(v==='')return;const ids=new Set(dayRows(S.D).map(g=>g.id));if(!ids.size)return;const ft=v==='none'?null:S.st.favorTypes.find(x=>x.id===v);
+  commit(withGuests(gs=>gs.map(g=>ids.has(g.id)?{...g,favor:ft?ft.id:''}:g)),ft?`ตั้งของชำร่วย «${ft.name}» ให้ ${ids.size} รายการ`:`ล้างของชำร่วย ${ids.size} รายการ`)}
+ else if(c==='day-sort'){S.daySort=t.value;saveUI();schedule()}
  else if(c==='cell'){const g=getG(t.dataset.gid);if(!g)return;const f=t.dataset.f;let patch;
   if(f==='table')patch=t.value==='removed'?{table:null,removed:true}:t.value==='unassigned'?{table:null,removed:false}:{table:t.value,removed:false};
   else if(f==='name'&&!t.value.trim()){t.value=g.name;return}
+  else if(f==='lucky'){const v=t.value.replace(/\D/g,'');if(!v)patch={lucky:''};else{const n3=v.slice(-3).padStart(3,'0');const o=S.st.guests.find(x=>x.id!==g.id&&x.lucky===n3);
+   if(o){toast(`เลข ${n3} เป็นของ «${o.name}» อยู่แล้ว`,{kind:'warn'});t.value=g.lucky;return}patch={lucky:n3}}
+   if(patch.lucky&&S.st.luckySpare.includes(patch.lucky)){const n=normGuest({...g,...patch},0);n.id=g.id;commit({...S.st,luckySpare:S.st.luckySpare.filter(x=>x!==patch.lucky),guests:S.st.guests.map(x=>x.id===g.id?n:x)},`«${n.name}» ได้เลขนำโชค ${n.lucky} (คูปองเปล่า)`);return}}
   else patch={[f]:t.value};
-  const n=normGuest({...g,...patch},0);n.id=g.id;const lab={name:'ชื่อ',real:'ชื่อจริง',group:'กลุ่ม',side:'ฝั่ง',base:'คนในชื่อ',plus:'ผู้ติดตาม',kids:'เด็ก',kidsCut:'เด็กที่ตัดออก',table:'โต๊ะ',note:'หมายเหตุ'}[f];
+  const n=normGuest({...g,...patch},0);n.id=g.id;const lab={name:'ชื่อ',real:'ชื่อจริง',group:'กลุ่ม',side:'ฝั่ง',base:'คนในชื่อ',plus:'ผู้ติดตาม',kids:'เด็ก',kidsCut:'เด็กที่ตัดออก',table:'โต๊ะ',note:'หมายเหตุ',seat:'ที่นั่ง',favor:'ของชำร่วย',lucky:'เลขนำโชค'}[f];
   let label=`แก้${lab} «${n.name}»`;if(f==='table'&&n.table){const tt=TBL.get(n.table);label=`ย้าย «${n.name}» ไป${tt.label}`;if(n.side!==tt.side)label+=' · ข้ามฝั่ง'}
   commit(withGuests(gs=>gs.map(x=>x.id===g.id?n:x)),label)}
 });
 app.addEventListener('keydown',e=>{const t=e.target;
+ if(t.dataset&&t.dataset.quick==='walkin'&&e.key==='Enter'){e.preventDefault();const r=parseLine(t.value);if(!r)return;const side=S.side!=='all'?S.side:S.quickSide;
+  const g=normGuest({id:uid(),...r,kidsCut:0,group:'แขกหน้างาน',side,table:null,removed:false,arrived:Date.now()},0);t.value='';
+  commit(withGuests(gs=>[...gs,g]),`เพิ่มแขกหน้างาน «${g.name}» (${people(g)} คน) · มาถึงแล้ว · เลือกโต๊ะต่อได้เลย`);return}
  if(t.dataset&&t.dataset.quick&&e.key==='Enter'){e.preventDefault();const r=parseLine(t.value);if(!r)return;const group=(S.group!=='all'?S.group:S.quickGroup)||'ไม่ระบุกลุ่ม';const side=S.side!=='all'?S.side:S.quickSide;
   const g=normGuest({id:uid(),...r,kidsCut:0,group,side,table:null,removed:false},0);t.value='';
   const dup=S.st.guests.some(x=>nkey(x.name)===nkey(g.name));commit(withGuests(gs=>[...gs,g]),`เพิ่ม «${g.name}» (${people(g)} คน) เข้ากลุ่ม «${group}»${dup?' · ชื่อนี้มีอยู่แล้ว':''}`,dup?'warn':undefined);return}
@@ -1310,7 +1542,7 @@ document.addEventListener('keydown',e=>{const t=e.target;const typing=/^(INPUT|T
  if(typing||e.metaKey||e.ctrlKey||e.altKey)return;
  if(e.key==='/'){e.preventDefault();app.querySelector('[data-fk=search]')?.focus()}
  else if(e.key==='n'||e.key==='N'){e.preventDefault();openEdit(blankGuest(),true)}
- else if(e.key==='1'||e.key==='2'||e.key==='3'){S.view=['map','grid','groups'][+e.key-1];saveUI();schedule()}
+ else if(['1','2','3','4'].includes(e.key)){S.view=['map','grid','groups','day'][+e.key-1];saveUI();schedule()}
 });
 document.addEventListener('click',e=>{const d=document.querySelector('details.menu[open]');if(d&&!d.contains(e.target))d.open=false});
 

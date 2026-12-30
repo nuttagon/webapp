@@ -426,6 +426,34 @@ body.has-bulk #app{padding-bottom:64px}
  .bd{padding:5px 12px}
 }
 
+.regbox{background:#FFF8FA;border:1.5px solid var(--rose);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;position:sticky;top:0;z-index:5;box-shadow:0 4px 14px rgba(126,59,82,.08)}
+.regsearch{position:relative}
+.regsearch input{width:100%;font:inherit;font-size:17px;border:1px solid var(--border);border-radius:11px;padding:11px 40px 11px 36px;background:#fff}
+.regsearch input:focus{outline:2px solid var(--rose);border-color:var(--rose)}
+.regsearch .mg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--rose);font-size:18px}
+.regsearch .x{position:absolute;right:6px;top:50%;transform:translateY(-50%)}
+.reghint{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--mfg)}.reghint .sp{flex:1}
+.ckin{max-width:560px}
+.dsum{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:8px 12px}
+.dsum>summary{cursor:pointer;font-weight:600;font-size:14.5px;list-style-position:inside}
+.dsum>summary small{font-weight:400;color:var(--mfg);margin-left:6px}
+.dsum[open]>summary{margin-bottom:8px}
+.dsum .dtools{margin-top:8px}
+.ckrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0}
+.ckl{font-size:13px;color:var(--mfg);min-width:84px}
+.copt{position:relative;cursor:pointer}.copt input{position:absolute;opacity:0;pointer-events:none}
+.copt span{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--bc,var(--border));border-radius:999px;padding:6px 12px;font-size:14px;background:#fff}
+.copt span small{color:var(--mfg);font-size:11.5px}
+.copt span i{width:14px;height:8px;border-radius:4px;display:inline-block}
+.copt input:checked+span{background:var(--bc,var(--plum));border-color:var(--bc,var(--plum));color:#fff;font-weight:600}
+.copt input:checked+span small{color:rgba(255,255,255,.85)}
+.copt input:focus-visible+span{outline:2px solid var(--rose);outline-offset:1px}
+.ckgot{font-size:13.5px;margin-left:4px;display:inline-flex;align-items:center;gap:5px}
+.ckn{font-size:13.5px;color:var(--mfg);display:inline-flex;align-items:center;gap:4px}.ckn input{width:58px;font:inherit;border:1px solid var(--border);border-radius:9px;padding:5px 6px;text-align:center}
+.cklucky{width:86px;font:inherit;font-size:20px;font-weight:600;letter-spacing:.14em;text-align:center;border:1px solid var(--border);border-radius:10px;padding:5px 6px}
+.ckrow small{color:var(--mfg);font-size:12px}
+.ckerr{color:var(--danger);font-weight:600;margin:0}
+.btn.big{padding:10px 18px;font-size:15px}
 /* print */
 #print{display:none}
 @media print{
@@ -949,11 +977,11 @@ function toolbarHTML(D){
  const fa=filterActive();const n=fa?S.st.guests.filter(g=>match(g,D)):null;
  const hint=fa?`<span>ตรงกัน <b>${n.length}</b> รายการ · ${sumP(n.filter(g=>!g.removed))} คน</span><button class="linkbtn" data-act="select-matched">เลือกทั้งหมดที่ตรง</button><button class="linkbtn" data-act="clear-filters">ล้างตัวกรอง</button>`
   :S.view==='map'?`<span>👆 <b>ทีละคน</b>: ลากชื่อ หรือแตะชื่อแล้วแตะโต๊ะ · <b>ทั้งแกงค์</b>: ลากป้ายกลุ่มใต้โต๊ะ หรือหัวกลุ่มในรายการ «ยังไม่จัดโต๊ะ» · ดับเบิลคลิกชื่อเพื่อแก้ไข · แตะโต๊ะเพื่อดูรายชื่อเต็ม</span>`
-  :S.view==='day'?`<span>แตะ <b>มาถึง</b> เมื่อแขกลงทะเบียน · ค้นด้วยชื่อ โต๊ะ หรือเลขนำโชค · หลายเครื่องใช้พร้อมกันได้</span>`
+  :S.view==='day'?`<span>ค้นชื่อ → แตะ <b>มาถึง</b> → เลือกโต๊ะ ของชำร่วย เลข สายรัด → ยืนยัน · หลายเครื่องใช้พร้อมกันได้</span>`
   :S.view==='grid'?`<span>แก้ในช่องได้เลย บันทึกทันที · ติ๊กหลายแถวแล้วย้ายพร้อมกันจากแถบด้านล่าง · แถวล่างสุดพิมพ์ชื่อแล้ว Enter เพื่อเพิ่มเร็ว</span>`
   :`<span>ดูยอดรายกลุ่ม · เลือกทั้งกลุ่มแล้วย้ายทีเดียว · จัดที่ว่างให้ทั้งกลุ่มอัตโนมัติ</span>`;
  return `<section class="toolbar"><div class="seg light">${segV}</div><div class="seg">${segS}</div>
- <div class="search"><span class="mg">⌕</span><input data-inp="search" data-fk="search" value="${esc(S.query)}" placeholder="ค้นชื่อ กลุ่ม โต๊ะ หรือหมายเหตุ  (กด / )" aria-label="ค้นหารายชื่อ">${S.query?'<button class="icon x" data-act="clear-q" title="ล้าง">✕</button>':''}</div>
+ ${S.view==='day'?'':`<div class="search"><span class="mg">⌕</span><input data-inp="search" data-fk="search" value="${esc(S.query)}" placeholder="ค้นชื่อ กลุ่ม โต๊ะ หรือหมายเหตุ  (กด / )" aria-label="ค้นหารายชื่อ">${S.query?'<button class="icon x" data-act="clear-q" title="ล้าง">✕</button>':''}</div>`}
  <select class="sel" data-chg="group" aria-label="กรองกลุ่ม">${gopts}</select>
  ${S.view==='day'?'':`<button class="btn primary" data-act="add">＋ เพิ่มแขก</button><button class="btn soft" data-act="bulkadd">☰ เพิ่มหลายคน</button><button class="btn" data-act="auto">✨ จัดตามกลุ่ม</button>`}</section>
  <div class="hintline">${hint}<span class="sp" style="flex:1"></span><span class="lg hide-sm"><span class="sw g"></span>เจ้าบ่าว (ซ้าย)</span><span class="lg hide-sm"><span class="sw"></span>เจ้าสาว (ขวา)</span></div>`;
@@ -1085,13 +1113,13 @@ function dayHTML(D){
   <div class="dstat"><div class="k">🎟 เลขนำโชค</div><div class="v num">${st.lucky}<small>/${st.act.length}</small></div><div class="s">คูปองเปล่าสำรอง ${S.st.luckySpare.length} ใบ</div></div>
   <div class="dstat"><div class="k">สายรัดข้อมือ (ผู้ใหญ่)</div><div class="bandsum">${st.bands.map(b=>`<span><i style="background:${b.c}"></i>${b.name} <b class="num">${b.n}</b></span>`).join('')}</div><div class="s">เด็กไม่ต้องใส่</div></div></section>`;
  const tools=`<div class="dtools"><button class="btn sm" data-act="lucky-gen">🎟 ออกเลขนำโชค</button><button class="btn sm" data-act="coupons">🖨 พิมพ์คูปองเลขนำโชค</button><button class="btn sm" data-act="export-draw" title="เฉพาะคนที่มาถึงแล้วและมีเลข">⤓ รายชื่อลุ้นรางวัล</button><button class="btn sm" data-act="fav-types">⚙ ของชำร่วย</button>
-  <span class="sp"></span><label class="dsel">เรียง <select data-chg="day-sort" data-fk="day-sort">${[['name','ชื่อ ก–ฮ'],['table','โต๊ะ / ที่นั่ง'],['lucky','เลขนำโชค'],['arrived','มาถึงล่าสุด']].map(([v,t])=>`<option value="${v}"${S.daySort===v?' selected':''}>${t}</option>`).join('')}</select></label></div>
-  <div class="dchips">${DAYF.map(([v,t,f])=>`<button class="chip ${S.dayF===v?'on':''}" data-act="day-f" data-v="${v}">${t} <b>${base.filter(f).length}</b></button>`).join('')}
-  <span class="sp"></span><label class="dsel">ตั้งของชำร่วยให้ ${rows.length} รายชื่อที่แสดง <select data-chg="day-setfav" data-fk="day-setfav"><option value="">เลือก…</option>${S.st.favorTypes.map(f=>`<option value="${esc(f.id)}">${esc(f.name)}</option>`).join('')}<option value="none">— ไม่มี</option></select></label></div>`;
+</div>`;
+ const chips=`<div class="dchips">${DAYF.map(([v,t,f])=>`<button class="chip ${S.dayF===v?'on':''}" data-act="day-f" data-v="${v}">${t} <b>${base.filter(f).length}</b></button>`).join('')}
+  <span class="sp"></span><label class="dsel">ตั้งของชำร่วยให้ ${rows.length} รายชื่อที่แสดง <select data-chg="day-setfav" data-fk="day-setfav"><option value="">เลือก…</option>${S.st.favorTypes.map(f=>`<option value="${esc(f.id)}">${esc(f.name)}</option>`).join('')}<option value="none">— ไม่มี</option></select></label><label class="dsel">เรียง <select data-chg="day-sort" data-fk="day-sort">${[['name','ชื่อ ก–ฮ'],['table','โต๊ะ / ที่นั่ง'],['lucky','เลขนำโชค'],['arrived','มาถึงล่าสุด']].map(([v,t])=>`<option value="${v}"${S.daySort===v?' selected':''}>${t}</option>`).join('')}</select></label></div>`;
  const fopts=g=>`<option value="">— ของชำร่วย</option>`+S.st.favorTypes.map(f=>`<option value="${esc(f.id)}"${g.favor===f.id?' selected':''}>${esc(f.name)}</option>`).join('')+(g.favor&&!favName(g.favor)?`<option value="${esc(g.favor)}" selected>(ชนิดที่ลบไปแล้ว)</option>`:'');
  const body=rows.map(g=>{const tv=g.table||'unassigned';const sub=[g.real,g.group,sideTH(g.side)].filter(Boolean).map(esc).join(' · ');
   return `<tr class="drow ${g.side} ${g.arrived?'here':''}">
-  <td class="c-in"><button class="inbtn ${g.arrived?'on':''}" data-act="arrive" data-gid="${g.id}" title="${g.arrived?'แตะเพื่อยกเลิก':'แขกลงทะเบียนแล้ว'}">${g.arrived?`✓ มาแล้ว <small>${hmT(g.arrived)}</small>`:'มาถึง'}</button></td>
+  <td class="c-in"><button class="inbtn ${g.arrived?'on':''}" data-act="checkin" data-gid="${g.id}" title="${g.arrived?'แก้ข้อมูล / ยกเลิกการมาถึง':'ลงทะเบียน: เลือกโต๊ะ ของชำร่วย เลข สายรัด'}">${g.arrived?`✓ มาแล้ว <small>${hmT(g.arrived)}</small>`:'มาถึง'}</button></td>
   <td class="c-name"><b>${hl(g.name)}</b>${people(g)>1?` <span class="ppl">${people(g)} คน</span>`:''}<small>${sub}</small></td>
   <td class="c-tbl"><span class="lb">โต๊ะ</span><select class="cell" data-chg="cell" data-f="table" data-gid="${g.id}" data-fk="d-${g.id}-table">${tableOptions(D,tv,people(g),g.id,true)}</select></td>
   <td class="c-seat"><span class="lb">ที่นั่ง</span><input class="cell n" data-chg="cell" data-f="seat" data-gid="${g.id}" data-fk="d-${g.id}-seat" value="${esc(g.seat)}" placeholder="—" maxlength="12"></td>
@@ -1099,10 +1127,52 @@ function dayHTML(D){
   <td class="c-lucky"><span class="lb">เลข</span><input class="cell n lucky" data-chg="cell" data-f="lucky" data-gid="${g.id}" data-fk="d-${g.id}-lucky" value="${esc(g.lucky)}" placeholder="—" inputmode="numeric" maxlength="3"></td>
   <td class="c-band">${BANDS.map(b=>`<button class="bd ${g.band===b.v?'on':''}" style="--bc:${b.c}" data-act="band" data-v="${b.v}" data-gid="${g.id}" title="${b.name} · ${esc(b.label)} (${b.en})">${b.v==='G'?'โสด':b.v==='P'?'มีคู่':'คุยๆ'}</button>`).join('')}</td>
   <td class="c-note"><input class="cell" data-chg="cell" data-f="note" data-gid="${g.id}" data-fk="d-${g.id}-note" value="${esc(g.note)}" placeholder="หมายเหตุ"></td></tr>`}).join('');
- const qs=S.side!=='all'?S.side:S.quickSide;
- const walk=`<div class="walkin"><b>＋ แขกหน้างาน</b><input data-quick="walkin" data-fk="walkin" placeholder="พิมพ์ชื่อแล้วกด Enter · เช่น  พี่ต้น +1"><select data-chg="quick-side" data-fk="walk-side" ${S.side!=='all'?'disabled':''}><option value="bride"${qs==='bride'?' selected':''}>ฝั่งเจ้าสาว</option><option value="groom"${qs==='groom'?' selected':''}>ฝั่งเจ้าบ่าว</option></select><small>บันทึกเป็น «มาถึงแล้ว» ทันที แล้วเลือกโต๊ะ/ใส่เลขจากคูปองเปล่าในแถวได้</small></div>`;
- return `<div class="daywrap" data-sk="day">${stats}${tools}${walk}<table class="dgrid"><thead><tr><th>ลงทะเบียน</th><th>ชื่อ</th><th>โต๊ะ</th><th>ที่นั่ง</th><th>ของชำร่วย</th><th>เลขนำโชค</th><th>สายรัดข้อมือ</th><th>หมายเหตุ</th></tr></thead>
+ const q=S.query.trim();
+ const walk=`<div class="regbox"><div class="regsearch"><span class="mg">⌕</span><input data-inp="search" data-fk="search" value="${esc(S.query)}" placeholder="ค้นชื่อแขก ชื่อจริง โต๊ะ หรือเลขนำโชค" aria-label="ค้นชื่อแขก" enterkeyhint="search">${q?'<button class="icon x" data-act="clear-q" title="ล้าง">✕</button>':''}</div>
+  <div class="reghint">${q?(rows.length?`พบ <b>${rows.length}</b> รายชื่อด้านล่าง · แตะ <b>มาถึง</b> เพื่อลงทะเบียน`:`ไม่พบ «${esc(q)}» ในรายชื่อ`):'พิมพ์ชื่อเพื่อหาแขก แล้วแตะ <b>มาถึง</b> ในแถวของเขา'}<span class="sp"></span><button class="btn ${q&&!rows.length?'primary':'soft'}" data-act="walkin-new">＋ ไม่มีชื่อ · เพิ่มแขกหน้างาน${q&&!rows.length?` «${esc(q)}»`:''}</button></div></div>`;
+ if(S.dsum==null)S.dsum=window.innerWidth>760;
+ return `<div class="daywrap" data-sk="day">${walk}<details class="dsum"${S.dsum?' open':''}><summary>สรุปยอด · เครื่องมือ <small>มาถึง ${HP}/${P} คน · ออกเลข / พิมพ์คูปอง / ของชำร่วย / รายชื่อลุ้นรางวัล</small></summary>${stats}${tools}</details>${chips}<table class="dgrid"><thead><tr><th>ลงทะเบียน</th><th>ชื่อ</th><th>โต๊ะ</th><th>ที่นั่ง</th><th>ของชำร่วย</th><th>เลขนำโชค</th><th>สายรัดข้อมือ</th><th>หมายเหตุ</th></tr></thead>
  <tbody>${body||`<tr><td colspan="8" class="emptytxt" style="padding:16px">ไม่มีรายชื่อที่ตรงตัวกรอง</td></tr>`}</tbody></table></div>`;
+}
+/* ลงทะเบียน 1 หน้าจอ: แขกที่มีชื่อ (แตะ มาถึง) และแขกหน้างาน (ปุ่ม ＋) · เลือกโต๊ะ ของชำร่วย เลข สายรัด แล้วกดยืนยัน */
+function openCheckin(gid,prefill){
+ const D=S.D,g=gid?getG(gid):null,isNew=!g;
+ const spare=[...S.st.luckySpare].sort();
+ const cur=g||{id:'',name:(prefill||'').trim(),side:S.side!=='all'?S.side:S.quickSide,base:1,plus:0,kids:0,table:null,seat:'',favor:(S.st.favorTypes.find(f=>/สำรอง/.test(f.name))||{}).id||'',favorGot:true,lucky:spare[0]||'',band:'',note:'',group:'แขกหน้างาน'};
+ const left=f=>f.stock-S.st.guests.filter(x=>x.favor===f.id&&x.id!==cur.id&&!x.removed).length;
+ const chip=(name,v,txt,on,style='')=>`<label class="copt"${style}><input type="radio" name="${name}" value="${esc(v)}"${on?' checked':''}><span>${txt}</span></label>`;
+ const favChips=chip('favor','','ไม่มี',!cur.favor)+S.st.favorTypes.map(f=>chip('favor',f.id,`${esc(f.name)} <small>เหลือ ${left(f)}</small>`,cur.favor===f.id)).join('');
+ const bandChips=chip('band','','ไม่ใส่',!cur.band)+BANDS.map(b=>chip('band',b.v,`<i style="background:${b.c}"></i>${b.v==='G'?'โสด':b.v==='P'?'มีคู่':'คุยๆ'}`,cur.band===b.v,` style="--bc:${b.c}"`)).join('');
+ const tv=cur.table||'unassigned';
+ const tblOpts=tableOptions(D,tv,people(cur)||1,g?g.id:null,true).replace(/<option value="removed"[^>]*>[^<]*<\/option>/,'');
+ const m=openModal(`<div class="dlg ckin"><h2>${isNew?'＋ แขกหน้างาน':`ลงทะเบียน «${esc(g.name)}»`}</h2>
+ ${isNew?`<div class="row2"><label class="fld"><span>ชื่อ</span><input name="name" value="${esc(cur.name)}" placeholder="ชื่อแขก"></label>
+  <label class="fld"><span>แขกของใคร / หมายเหตุ</span><input name="note" value="" placeholder="เช่น เพื่อนพ่อ"></label></div>
+  <div class="ckrow"><span class="ckl">ฝั่ง</span>${chip('side','groom','เจ้าบ่าว',cur.side==='groom')}${chip('side','bride','เจ้าสาว',cur.side==='bride')}</div>
+  <div class="ckrow"><span class="ckl">จำนวน</span><label class="ckn">ผู้ใหญ่ <input name="base" type="number" min="1" max="40" value="1" inputmode="numeric"></label><label class="ckn">เด็ก <input name="kids" type="number" min="0" max="40" value="0" inputmode="numeric"></label></div>`
+ :`<p class="desc">${esc([g.real,g.group,sideTH(g.side),people(g)+' คน'].filter(Boolean).join(' · '))}${g.note?' · 📝 '+esc(g.note):''}${g.arrived?` · <b style="color:var(--forest)">มาถึงแล้ว ${hmT(g.arrived)}</b>`:''}</p>`}
+ <div class="row2"><label class="fld"><span>โต๊ะ</span><select name="table">${tblOpts}</select></label><label class="fld"><span>ที่นั่ง</span><input name="seat" value="${esc(cur.seat)}" placeholder="เช่น 3" maxlength="12"></label></div>
+ <div class="ckrow"><span class="ckl">ของชำร่วย</span>${favChips}<label class="ckgot"><input type="checkbox" name="got"${cur.favorGot?' checked':''}> ยื่นของให้แล้ว</label></div>
+ <div class="ckrow"><span class="ckl">เลขนำโชค</span><input name="lucky" class="cklucky" value="${esc(cur.lucky)}" inputmode="numeric" maxlength="3" placeholder="—"><small>${isNew?(spare.length?'เลขของคูปองเปล่าใบถัดไป · แก้ให้ตรงกับใบที่ยื่นได้':'ไม่มีคูปองเปล่าที่จองไว้ · พิมพ์เลขเองได้'):g.lucky?'ตรงกับคูปองชื่อที่พิมพ์ไว้':'ยังไม่มีเลข · ใส่เลขจากคูปองเปล่าได้'}</small></div>
+ <div class="ckrow"><span class="ckl">สายรัดข้อมือ</span>${bandChips}</div>
+ <p class="ckerr" hidden></p>
+ <div class="foot">${!isNew&&g.arrived?'<button class="btn" data-unarrive>ยกเลิกการมาถึง</button>':''}<span class="sp"></span><button class="btn" data-m="close">ยกเลิก</button><button class="btn primary big" data-ok autofocus>✓ ${isNew?'เพิ่มและลงทะเบียน':g.arrived?'บันทึก':'ยืนยันมาถึง'}</button></div></div>`);
+ const err=t=>{const e=m.querySelector('.ckerr');e.textContent=t;e.hidden=false};
+ const val=n=>{const el=m.querySelector(`[name=${n}]:checked`)||m.querySelector(`[name=${n}]`);return el?el.value:''};
+ m.querySelector('[data-unarrive]')?.addEventListener('click',()=>{closeModal();commit(withGuests(gs=>gs.map(x=>x.id===g.id?{...x,arrived:0}:x)),`ยกเลิก «${g.name}» มาถึง`)});
+ m.querySelector('[data-ok]').onclick=()=>{
+  const name=isNew?val('name').trim():g.name;if(!name){err('ใส่ชื่อแขกก่อน');return}
+  let lucky=val('lucky').replace(/\D/g,'');if(lucky)lucky=lucky.slice(-3).padStart(3,'0');
+  const clash=lucky&&S.st.guests.find(x=>x.lucky===lucky&&x.id!==cur.id);if(clash){err(`เลข ${lucky} เป็นของ «${clash.name}» อยู่แล้ว`);return}
+  const t=val('table');
+  const patch={table:t==='unassigned'?null:t,removed:false,seat:val('seat'),favor:val('favor'),favorGot:!!val('favor')&&m.querySelector('[name=got]').checked,lucky,band:val('band'),arrived:(g&&g.arrived)||Date.now()};
+  let n;if(isNew)n=normGuest({id:uid(),name,group:'แขกหน้างาน',side:val('side')==='bride'?'bride':'groom',base:clamp(val('base'),1,40,1),plus:0,kids:clamp(val('kids'),0,40,0),kidsCut:0,note:val('note'),real:'',...patch},0);
+  else{n=normGuest({...g,...patch},0);n.id=g.id}
+  const guests=isNew?[...S.st.guests,n]:S.st.guests.map(x=>x.id===g.id?n:x);
+  closeModal();S.query='';
+  const tl=n.table?TBL.get(n.table).label:'ยังไม่มีโต๊ะ';
+  commit({...S.st,luckySpare:S.st.luckySpare.filter(x=>x!==n.lucky),guests},`${isNew?'เพิ่มแขกหน้างาน':'ลงทะเบียน'} «${n.name}» · ${tl}${n.lucky?' · เลข '+n.lucky:''}${n.band?' · สาย'+BANDMAP.get(n.band).name:''}`);
+  setTimeout(()=>{const s=document.querySelector('.regbox input');s&&s.focus()},60)};
 }
 function openFavorTypes(){
  let list=S.st.favorTypes.map(x=>({...x}));
@@ -1436,6 +1506,8 @@ app.addEventListener('click',e=>{
   case 'favgot':{const g=getG(el.dataset.gid);if(!g)break;commit(withGuests(gs=>gs.map(x=>x.id===g.id?{...x,favorGot:!x.favorGot}:x)),`«${g.name}» ${g.favorGot?'ยังไม่ได้รับ':'รับ'}ของชำร่วยแล้ว`);break}
   case 'band':{const g=getG(el.dataset.gid);if(!g)break;const nb=g.band===v?'':v;commit(withGuests(gs=>gs.map(x=>x.id===g.id?{...x,band:nb}:x)),nb?`«${g.name}» สาย${BANDMAP.get(nb).name} · ${BANDMAP.get(nb).label}`:`ล้างสายรัด «${g.name}»`);break}
   case 'fav-types':openFavorTypes();break;
+  case 'checkin':openCheckin(el.dataset.gid);break;
+  case 'walkin-new':openCheckin(null,S.query);break;
   case 'lucky-gen':luckyGen();break;
   case 'coupons':openCoupons();break;
   case 'export-draw':exportDraw();break;
@@ -1511,7 +1583,9 @@ app.addEventListener('change',e=>{const t=e.target,c=t.dataset.chg;if(!c)return;
   let label=`แก้${lab} «${n.name}»`;if(f==='table'&&n.table){const tt=TBL.get(n.table);label=`ย้าย «${n.name}» ไป${tt.label}`;if(n.side!==tt.side)label+=' · ข้ามฝั่ง'}
   commit(withGuests(gs=>gs.map(x=>x.id===g.id?n:x)),label)}
 });
+app.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('dsum'))S.dsum=e.target.open},true);
 app.addEventListener('keydown',e=>{const t=e.target;
+ if(t.dataset&&t.dataset.inp==='search'&&S.view==='day'&&e.key==='Enter'){e.preventDefault();const rs=dayRows(S.D);if(rs.length===1)openCheckin(rs[0].id);else if(!rs.length&&S.query.trim())openCheckin(null,S.query);return}
  if(t.dataset&&t.dataset.quick==='walkin'&&e.key==='Enter'){e.preventDefault();const r=parseLine(t.value);if(!r)return;const side=S.side!=='all'?S.side:S.quickSide;
   const g=normGuest({id:uid(),...r,kidsCut:0,group:'แขกหน้างาน',side,table:null,removed:false,arrived:Date.now()},0);t.value='';
   commit(withGuests(gs=>[...gs,g]),`เพิ่มแขกหน้างาน «${g.name}» (${people(g)} คน) · มาถึงแล้ว · เลือกโต๊ะต่อได้เลย`);return}

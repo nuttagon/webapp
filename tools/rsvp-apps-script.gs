@@ -13,6 +13,10 @@
  *  4. คัดลอก "URL ของเว็บแอป" (ขึ้นต้น https://script.google.com/macros/s/ ลงท้าย /exec) ส่งให้ Claude
  *     หรือวางเองใน assets/js/config.js → rsvp.webhookUrl
  *
+ * อัปเดตโค้ด (ลิงก์เดิมไม่เปลี่ยน): วางไฟล์นี้ทั้งไฟล์แทนของเดิม → บันทึก → ทำให้ใช้งานได้ (Deploy)
+ *   → จัดการการทำให้ใช้งานได้ (Manage deployments) → รูปดินสอ → เวอร์ชัน: เวอร์ชันใหม่ (New version) → ทำให้ใช้งานได้
+ *   (อย่ากด "การทำให้ใช้งานได้รายการใหม่" เพราะจะได้ลิงก์ใหม่ แล้วเว็บจะส่ง RSVP ไม่ถึง)
+ *
  * ทดสอบ: เปิด URL /exec ในเบราว์เซอร์ ต้องเห็น "WN RSVP endpoint OK"
  *        เปิด URL/exec?wishes=1 จะเห็นคำอวยพรที่แสดงบนเว็บ (รูปแบบ JSON)
  * ซ่อนคำอวยพรใด ๆ: เอาเครื่องหมายถูกในคอลัมน์ "แสดงบนเว็บ" ออก (เว็บอัปเดตภายใน 1 นาที)
@@ -46,7 +50,29 @@ function doGet(e) {
     const body = JSON.stringify({ wishes: out.slice(-300) }); cache.put('wishes', body, 60);
     return ContentService.createTextOutput(body).setMimeType(ContentService.MimeType.JSON);
   }
+  if (e && e.parameter && e.parameter.export) return exportRsvp_(String(e.parameter.k || ''));
   return ContentService.createTextOutput('WN RSVP endpoint OK').setMimeType(ContentService.MimeType.TEXT);
+}
+
+/* ส่งคำตอบ RSVP ทั้งหมดให้หน้าผังที่นั่ง (/seating ปุ่ม "ดึง RSVP ล่าสุด")
+   ต้องมีรหัสเดียวกับลิงก์ผังที่นั่ง · เก็บแค่ค่า SHA-256 ของรหัสไว้ที่นี่ ไม่มีรหัสจริงในโค้ด */
+const SEAT_KEY_SHA256 = '2ee9bdbbd4a160ab5ded5fef4fbbc7685543abd25f26ca92aacafcac6e78bacd';
+function sha256hex_(t) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, t, Utilities.Charset.UTF_8)
+    .map((b) => ('0' + (b & 0xff).toString(16)).slice(-2)).join('');
+}
+function exportRsvp_(key) {
+  if (!key || sha256hex_(key) !== SEAT_KEY_SHA256) return json_({ ok: false, error: 'key' });
+  const sh = sheet_(); const n = sh.getLastRow() - 1; let rows = [];
+  if (n > 0) {
+    rows = sh.getRange(2, 1, n, HEADERS.length).getValues().map((r, i) => {
+      const t = r[0] instanceof Date ? r[0].getTime() : Date.parse(r[0]) || 0;
+      return { row: i + 2, t, name: String(r[1]).trim(), yes: String(r[2]).trim() === 'มา', attending: String(r[2]).trim(),
+        adults: Number(r[3]) || 0, kids: Number(r[4]) || 0, diet: String(r[5]).trim(), note: String(r[6]).trim(),
+        from: String(r[7]).trim(), wish: String(r[COL_WISH - 1]).trim() };
+    }).filter((x) => x.name);
+  }
+  return json_({ ok: true, at: Date.now(), rows });
 }
 
 function doPost(e) {

@@ -480,6 +480,26 @@ body.has-bulk #app{padding-bottom:64px}
 .sheet tr.shadd input:focus{outline:2px solid #3B82F6;outline-offset:-2px;background:#fff}
 .sheet select.mv{color:var(--mfg);font-size:12.5px}
 @media (max-width:760px){.shwrap{max-height:calc(100vh - 120px)}.sheet .sticky2{min-width:132px}}
+.rvdlg{max-width:980px;width:min(980px,96vw)}
+.rvtop{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.rvtop .sp,.rvtabs .sp{flex:1}
+.rvmeta{font-size:13px;color:var(--mfg)}.warn{color:var(--warn)}
+.rverr{color:var(--danger);font-weight:600;margin:6px 0}
+.rvhelp{background:#FFF8E8;border:1px solid #EBCB8B;border-radius:12px;padding:10px 14px;margin-bottom:8px;font-size:13.5px}.rvhelp ol{margin:6px 0 0;padding-left:20px}
+.rvtabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 6px}
+.rvlist{max-height:min(62vh,640px);overflow:auto;display:flex;flex-direction:column;gap:6px;padding-right:2px}
+.rv{display:grid;grid-template-columns:minmax(200px,1fr) minmax(260px,1.4fr);gap:8px 12px;border:1px solid var(--border);border-left:5px solid var(--sage);border-radius:12px;padding:8px 10px;background:var(--card)}
+.rv.no{border-left-color:#C9B8B0;background:#FBF8F6}.rv.plain{grid-template-columns:1fr auto;border-left-color:var(--border)}
+.rvl b{font-weight:600}.rvl small{display:block;color:var(--mfg);font-size:12.5px;margin-top:2px}
+.rvr{display:flex;flex-direction:column;gap:5px}
+.rvok{font:inherit;font-size:13.5px;text-align:left;border:1px solid var(--border);background:#fff;border-radius:10px;padding:6px 10px;cursor:pointer}
+.rvok.top{border-color:var(--forest);background:var(--mint);font-weight:600}.rvok small{font-weight:400;color:var(--mfg)}
+.rvnone{font-size:13px;color:var(--mfg)}
+.rvact{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.rvsearch{flex:1;min-width:150px;font:inherit;font-size:13px;border:1px solid var(--border);border-radius:9px;padding:5px 8px}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--mfg)}
+.sheet td.rvc{width:64px;text-align:center;font-size:12.5px;white-space:nowrap}
+.rvy{color:var(--forest);font-weight:600}.rvy.diff{color:var(--warn)}.rvn{color:#A08A80}.rv0{color:#CFC6C0}
+@media (max-width:760px){.rv{grid-template-columns:1fr}}
 /* print */
 #print{display:none}
 @media print{
@@ -588,7 +608,7 @@ function normGuest(g,i){
  if(!g||typeof g!=='object'||typeof g.name!=='string'||!g.name.trim())return null;
  const removed=g.removed===true||g.table==='removed'||g.status==='removed';
  const table=typeof g.table==='string'&&TBL.has(g.table)?g.table:null;
- return {id:typeof g.id==='string'&&g.id.trim()?g.id.trim():`imported-${i+1}`,name:g.name.trim(),group:(typeof g.group==='string'?g.group.trim():'')||'ไม่ระบุกลุ่ม',side:g.side==='groom'?'groom':'bride',base:clamp(g.base,0,40,1),plus:clamp(g.plus,0,40,0),kids:clamp(g.kids,0,40,0),kidsCut:clamp(g.kidsCut,0,40,0),table:removed?null:table,removed,note:typeof g.note==='string'?g.note.trim():'',real:typeof g.real==='string'?g.real.trim():'',seat:typeof g.seat==='string'||typeof g.seat==='number'?String(g.seat).trim().slice(0,12):'',favor:typeof g.favor==='string'?g.favor.trim().slice(0,8):'',favorGot:g.favorGot===true,lucky:/^\d{3}$/.test(String(g.lucky??''))?String(g.lucky):'',band:['G','P','Y'].includes(g.band)?g.band:'',arrived:Number.isFinite(+g.arrived)&&+g.arrived>0?Math.round(+g.arrived):0,nick:typeof g.nick==='string'?g.nick.trim().slice(0,60):'',card:g.card===true,room:typeof g.room==='string'?g.room.trim().slice(0,40):''};
+ return {id:typeof g.id==='string'&&g.id.trim()?g.id.trim():`imported-${i+1}`,name:g.name.trim(),group:(typeof g.group==='string'?g.group.trim():'')||'ไม่ระบุกลุ่ม',side:g.side==='groom'?'groom':'bride',base:clamp(g.base,0,40,1),plus:clamp(g.plus,0,40,0),kids:clamp(g.kids,0,40,0),kidsCut:clamp(g.kidsCut,0,40,0),table:removed?null:table,removed,note:typeof g.note==='string'?g.note.trim():'',real:typeof g.real==='string'?g.real.trim():'',seat:typeof g.seat==='string'||typeof g.seat==='number'?String(g.seat).trim().slice(0,12):'',favor:typeof g.favor==='string'?g.favor.trim().slice(0,8):'',favorGot:g.favorGot===true,lucky:/^\d{3}$/.test(String(g.lucky??''))?String(g.lucky):'',band:['G','P','Y'].includes(g.band)?g.band:'',arrived:Number.isFinite(+g.arrived)&&+g.arrived>0?Math.round(+g.arrived):0,nick:typeof g.nick==='string'?g.nick.trim().slice(0,60):'',card:g.card===true,room:typeof g.room==='string'?g.room.trim().slice(0,40):'',rsvp:g.rsvp&&typeof g.rsvp==='object'&&typeof g.rsvp.k==='string'?{k:g.rsvp.k.slice(0,200),n:String(g.rsvp.n||'').slice(0,80),y:!!g.rsvp.y,a:clamp(g.rsvp.a,0,40,0),c:clamp(g.rsvp.c,0,40,0),t:Number(g.rsvp.t)||0,d:String(g.rsvp.d||'').slice(0,60),o:String(g.rsvp.o||'').slice(0,200)}:null};
 }
 function migrateLayout(guests){
  /* ผังชั่วคราว 53 โต๊ะ → ผังจริง 45 โต๊ะ: เจ้าบ่าว 43-49 เลื่อนเป็น 39-45 · โต๊ะ 39-42 (เจ้าสาว) และ 50-53 ถูกตัด */
@@ -620,7 +640,7 @@ function parseState(o){
   for(const t of TABLES){if(t.kind!=='round')continue;const old=o.caps&&clamp(o.caps[t.id],8,10,0);const need=Math.min(10,ld[t.id]||0);const n=Math.max(8,Math.min(old||10,need));if(n>8)caps[t.id]=n;else delete caps[t.id]}}
  /* sideV 2 (29 พ.ย.): ผังกลับด้าน ซ้าย=เจ้าบ่าว · แขกที่มีอยู่ทั้งหมดเป็นฝั่งเจ้าบ่าว */
  if(o.sideV!==2)for(const g of out)g.side='groom';
- return {version:1,layout:LAYOUT,capsV:2,sideV:2,inbox:Array.isArray(o.inbox)?o.inbox.filter(x=>typeof x==='string').slice(-50):[],extra5:o.extra5===true,caps,guests:out,brideTarget:clamp(o.brideTarget,0,5000,200),groomTarget:clamp(o.groomTarget,0,5000,200),favorTypes:normFavorTypes(o.favorTypes),luckySpare:Array.isArray(o.luckySpare)?[...new Set(o.luckySpare.map(String).filter(x=>/^\d{3}$/.test(x)))]:[]};
+ return {version:1,layout:LAYOUT,capsV:2,sideV:2,inbox:Array.isArray(o.inbox)?o.inbox.filter(x=>typeof x==='string').slice(-50):[],extra5:o.extra5===true,caps,guests:out,brideTarget:clamp(o.brideTarget,0,5000,200),groomTarget:clamp(o.groomTarget,0,5000,200),favorTypes:normFavorTypes(o.favorTypes),rsvpSkip:Array.isArray(o.rsvpSkip)?[...new Set(o.rsvpSkip.map(String))].slice(-500):[],luckySpare:Array.isArray(o.luckySpare)?[...new Set(o.luckySpare.map(String).filter(x=>/^\d{3}$/.test(x)))]:[]};
 }
 const defaultState=()=>parseState(clone(DATA.state));
 
@@ -968,7 +988,7 @@ function topHTML(){
  <details class="menu"><summary class="btn sm">☰ ไฟล์ / พิมพ์</summary><div class="pop">
  <button data-act="import">⤒ นำเข้า JSON หรือ CSV<small>CSV จาก Excel / Google Sheets ได้</small></button>
  <button data-act="export-json">⤓ ส่งออก JSON<small>ไว้ย้ายไปอีกเครื่อง</small></button>
- <button data-act="export-csv">⤓ ส่งออก CSV (เปิดใน Excel)</button><button data-act="realnames">✍️ ใส่ชื่อจริงทีละหลายคน<small>วางจาก LINE / Notes / Excel</small></button><button data-act="export-3d">⤓ ส่งออกสำหรับผัง 3D<small>seating-3d.json ใช้กับหน้า garden</small></button><hr>
+ <button data-act="rsvp">🔗 จับคู่ RSVP<small>ดึงคำตอบจาก Google Sheet แล้วผูกกับรายชื่อ</small></button><button data-act="export-csv">⤓ ส่งออก CSV (เปิดใน Excel)</button><button data-act="realnames">✍️ ใส่ชื่อจริงทีละหลายคน<small>วางจาก LINE / Notes / Excel</small></button><button data-act="export-3d">⤓ ส่งออกสำหรับผัง 3D<small>seating-3d.json ใช้กับหน้า garden</small></button><hr>
  <button data-act="print-table">⎙ พิมพ์รายชื่อตามโต๊ะ</button>
  <button data-act="print-name">⎙ พิมพ์รายชื่อเรียงตามชื่อ<small>ไว้ที่โต๊ะลงทะเบียน ให้แขกหาโต๊ะตัวเอง</small></button><hr>
  <button data-act="swap">⇄ สลับฝั่งเจ้าบ่าว ↔ เจ้าสาว ทั้งหมด<small>ย้ายไปโต๊ะตำแหน่งตรงข้ามด้วย</small></button><button data-act="fresh">📋 จัดร่างใหม่ทั้งหมดตามกลุ่ม<small>ทุกโต๊ะมีแขกกลุ่มเดียว</small></button><hr><button data-act="backups">🕘 จุดสำรอง / กู้คืน</button>
@@ -1010,7 +1030,7 @@ function toolbarHTML(D){
  return `<section class="toolbar"><div class="seg light">${segV}</div><div class="seg">${segS}</div>
  ${S.view==='day'?'':`<div class="search"><span class="mg">⌕</span><input data-inp="search" data-fk="search" value="${esc(S.query)}" placeholder="ค้นชื่อ กลุ่ม โต๊ะ หรือหมายเหตุ  (กด / )" aria-label="ค้นหารายชื่อ">${S.query?'<button class="icon x" data-act="clear-q" title="ล้าง">✕</button>':''}</div>`}
  <select class="sel" data-chg="group" aria-label="กรองกลุ่ม">${gopts}</select>
- ${S.view==='day'?'':`<button class="btn primary" data-act="add">＋ เพิ่มแขก</button><button class="btn soft" data-act="bulkadd">☰ เพิ่มหลายคน</button><button class="btn" data-act="auto">✨ จัดตามกลุ่ม</button>`}</section>
+ <button class="btn" data-act="rsvp" title="ดึงคำตอบ RSVP แล้วจับคู่กับรายชื่อ">🔗 RSVP${(()=>{const n=S.st.guests.filter(g=>g.rsvp).length;return n?` <small>${n}</small>`:''})()}</button>${S.view==='day'?'':`<button class="btn primary" data-act="add">＋ เพิ่มแขก</button><button class="btn soft" data-act="bulkadd">☰ เพิ่มหลายคน</button><button class="btn" data-act="auto">✨ จัดตามกลุ่ม</button>`}</section>
  <div class="hintline">${hint}<span class="sp" style="flex:1"></span><span class="lg hide-sm"><span class="sw g"></span>เจ้าบ่าว (ซ้าย)</span><span class="lg hide-sm"><span class="sw"></span>เจ้าสาว (ขวา)</span></div>`;
 }
 
@@ -1111,7 +1131,7 @@ function gridHTML(D){
   <td colspan="10"><span style="font-size:12px;color:var(--mfg)">กลุ่ม</span> <input list="dl-groups" data-chg="quick-group" data-fk="quick-group" value="${esc(qg)}" placeholder="ไม่ระบุกลุ่ม" ${S.group!=='all'?'disabled title="ใช้กลุ่มที่กรองอยู่"':''} style="width:170px">
   <select data-chg="quick-side" data-fk="quick-side" ${S.side!=='all'?'disabled':''}><option value="bride"${qs==='bride'?' selected':''}>ฝั่งเจ้าสาว</option><option value="groom"${qs==='groom'?' selected':''}>ฝั่งเจ้าบ่าว</option></select></td></tr>`;
  return `<div class="gridwrap" data-sk="grid"><table class="grid"><thead><tr><th><input type="checkbox" data-chg="grid-all" ${allSel?'checked':''} title="เลือกทุกแถวที่แสดง"></th>${th('name','ชื่อ')}${th('real','ชื่อจริง')}${th('group','กลุ่ม')}${th('side','ฝั่ง')}<th title="คนในชื่อ">คน</th><th title="ผู้ติดตาม">+ติดตาม</th><th title="เด็กที่นับ">เด็ก</th><th title="เด็กที่ตัดออก ไม่นับในยอด">ตัดเด็ก</th>${th('ppl','รวม')}${th('table','โต๊ะ')}${th('note','หมายเหตุ')}<th></th></tr></thead>
- <tbody>${body||`<tr><td colspan="13" class="emptytxt" style="padding:16px">ไม่มีรายชื่อที่ตรงตัวกรอง</td></tr>`}</tbody><tfoot>${quick}</tfoot></table></div>`;
+ <tbody>${body||`<tr><td colspan="14" class="emptytxt" style="padding:16px">ไม่มีรายชื่อที่ตรงตัวกรอง</td></tr>`}</tbody><tfoot>${quick}</tfoot></table></div>`;
 }
 
 /* --- day-of view (วันงาน): ลงทะเบียน · ของชำร่วย · ที่นั่ง · เลขนำโชค · สายรัดข้อมือ --- */
@@ -1214,23 +1234,109 @@ function sheetHTML(D){
  const inp=(g,f,ph='',cls='')=>`<input class="shc ${cls}" data-chg="cell" data-f="${f}" data-gid="${g.id}" data-col="${f}" data-fk="s-${g.id}-${f}" value="${esc(f==='adults'?String(adults(g)):f==='kids'?String(g.kids||''):g[f]||'')}" placeholder="${ph}"${f==='adults'||f==='kids'?' inputmode="numeric"':''}>`;
  const row=g=>`<tr class="shr" style="--gt:${gcolor(g.group)}">
   <td class="sticky2">${inp(g,'name')}</td><td>${inp(g,'nick')}</td><td>${inp(g,'real')}</td>
+  <td class="rvc" title="${g.rsvp?esc('RSVP: '+g.rsvp.n):'ยังไม่ตอบ RSVP'}">${g.rsvp?(g.rsvp.y?`<span class="rvy${rvDiff(g)?' diff':''}">✓ ${g.rsvp.a}${g.rsvp.c?'+'+g.rsvp.c:''}</span>`:'<span class="rvn">ไม่มา</span>'):'<span class="rv0">—</span>'}</td>
   <td class="nc">${inp(g,'adults','','n')}</td><td class="nc">${inp(g,'kids','','n')}</td>
   <td>${favSel(g)}</td><td class="cc"><input type="checkbox" class="shck" data-chg="cell" data-f="card" data-gid="${g.id}" data-fk="s-${g.id}-card"${g.card?' checked':''}></td>
   <td>${inp(g,'room')}</td><td>${bandSel(g)}</td><td>${inp(g,'note')}</td><td class="gc">${inp(g,'group')}</td>
   <td><select class="shc mv" data-chg="cell" data-f="table" data-gid="${g.id}" data-col="table" data-fk="s-${g.id}-table" title="ย้ายโต๊ะ">${tableOptions(D,g.table||'unassigned',people(g),g.id,true)}</select></td></tr>`;
  const block=(key,label,sub,cls,rows,side)=>{const n=rows.length+1;
-  return rows.map((g,i)=>(i?'':`<tr class="shgap"><td colspan="13"></td></tr>`)+row(g).replace('<tr class="shr"',`<tr class="shr${i?'':' first'}"`).replace('<td class="sticky2">',(i?'':`<td class="tlab ${cls}" rowspan="${n}"><b>${esc(label)}</b><small>${sub}</small></td>`)+'<td class="sticky2">')).join('')
-   +(rows.length?'':`<tr class="shgap"><td colspan="13"></td></tr>`)
-   +`<tr class="shadd${rows.length?'':' first'}">${rows.length?'':`<td class="tlab ${cls}"><b>${esc(label)}</b><small>${sub}</small></td>`}<td colspan="12"><input data-shadd="${esc(key)}" data-side="${side}" data-fk="shadd-${esc(key)}" placeholder="＋ เพิ่มชื่อใน${esc(label)}  (เช่น  พี่ต้น +1)"></td></tr>`};
+  return rows.map((g,i)=>(i?'':`<tr class="shgap"><td colspan="14"></td></tr>`)+row(g).replace('<tr class="shr"',`<tr class="shr${i?'':' first'}"`).replace('<td class="sticky2">',(i?'':`<td class="tlab ${cls}" rowspan="${n}"><b>${esc(label)}</b><small>${sub}</small></td>`)+'<td class="sticky2">')).join('')
+   +(rows.length?'':`<tr class="shgap"><td colspan="14"></td></tr>`)
+   +`<tr class="shadd${rows.length?'':' first'}">${rows.length?'':`<td class="tlab ${cls}"><b>${esc(label)}</b><small>${sub}</small></td>`}<td colspan="13"><input data-shadd="${esc(key)}" data-side="${side}" data-fk="shadd-${esc(key)}" placeholder="＋ เพิ่มชื่อใน${esc(label)}  (เช่น  พี่ต้น +1)"></td></tr>`};
  const body=groups.map(({t,rows})=>{const used=D.load.get(t.id)||0;return block(t.id,t.label,`${used}/${t.capacity}${used>t.capacity?' เกิน':''}`,`${t.kind} ${t.side}${used>t.capacity?' over':''}`,rows,t.side)}).join('')
   +(un.length||!S.query.trim()?block('unassigned','ยังไม่จัดโต๊ะ',`${un.length} รายชื่อ`,'una',un,S.side!=='all'?S.side:S.quickSide):'');
- return `<div class="shwrap" data-sk="sheet"><table class="sheet"><thead><tr><th class="tlh">โต๊ะ</th><th class="sticky2">รายชื่อ</th><th>ชื่อเล่น</th><th>ชื่อหน้าซอง (ชื่อจริง)</th><th>ผู้ใหญ่</th><th>เด็ก</th><th>ของชำร่วย</th><th>Card</th><th>ห้องพัก</th><th>Wristband</th><th>หมายเหตุ</th><th>กลุ่ม</th><th>ย้ายโต๊ะ</th></tr></thead>
- <tbody>${body||'<tr><td colspan="13" class="emptytxt" style="padding:16px">ไม่มีรายชื่อที่ตรงตัวกรอง</td></tr>'}</tbody></table></div>`}
+ return `<div class="shwrap" data-sk="sheet"><table class="sheet"><thead><tr><th class="tlh">โต๊ะ</th><th class="sticky2">รายชื่อ</th><th>ชื่อเล่น</th><th>ชื่อหน้าซอง (ชื่อจริง)</th><th>RSVP</th><th>ผู้ใหญ่</th><th>เด็ก</th><th>ของชำร่วย</th><th>Card</th><th>ห้องพัก</th><th>Wristband</th><th>หมายเหตุ</th><th>กลุ่ม</th><th>ย้ายโต๊ะ</th></tr></thead>
+ <tbody>${body||'<tr><td colspan="14" class="emptytxt" style="padding:16px">ไม่มีรายชื่อที่ตรงตัวกรอง</td></tr>'}</tbody></table></div>`}
 function sheetAdd(t){
  const r=parseLine(t.value);if(!r){t.value='';return}const key=t.dataset.shadd,tt=key==='unassigned'?null:TBL.get(key);
  const same=S.st.guests.filter(g=>!g.removed&&(tt?g.table===tt.id:!g.table));const last=same[same.length-1];
  const g=normGuest({id:uid(),...r,kidsCut:0,group:last?last.group:'',side:tt?tt.side:(t.dataset.side==='bride'?'bride':'groom'),table:tt?tt.id:null,removed:false},0);
  t.value='';commit(withGuests(gs=>[...gs,g]),`เพิ่ม «${g.name}»${tt?' ใน'+tt.label:''}`)}
+/* --- จับคู่ RSVP: ดึงคำตอบจาก Google Sheet (Apps Script) แล้วผูกกับแขกในผัง --- */
+const RSVP_URL='https://script.google.com/macros/s/AKfycbwwsCuHCGRTkBxwDfQ8zZxPz0ALSJ_EBiJdJGpDV2i9G6JPWge9AtIILCgWPMj5DcEq/exec';
+const RV={rows:null,at:0,tab:'todo',busy:false,err:''};
+try{const c=JSON.parse(localStorage.getItem('wn-rsvp-cache')||'null');if(c&&Array.isArray(c.rows)){RV.rows=c.rows;RV.at=c.at||0}}catch{}
+const rvKey=r=>`${r.t}|${r.name}`;
+const RV_TITLE=/^(คุณ|นาย|นางสาว|นาง|น\.ส\.|ภก\.|ภญ\.|นพ\.|พญ\.|ทพ\.|ทพญ\.|ดร\.|ผศ\.|รศ\.|ศ\.|อ\.|อาจารย์|เภสัชกร(หญิง)?|ทันตแพทย์(หญิง)?|นายแพทย์|แพทย์หญิง|พี่|น้อง|น้า|ป้า|ลุง|mr\.?|mrs\.?|ms\.?|miss|dr\.?|khun|aj\.?|p')\s*/i;
+function rvNorm(s){s=String(s||'').toLowerCase().trim();for(let i=0;i<4;i++){const t=s.replace(RV_TITLE,'');if(t===s)break;s=t}return s.replace(/[\s.\-_'"’,:;!?()+&/]/g,'').replace(/(พร้อมครอบครัว|และครอบครัว|family|rx\d+|\d+)$/g,'')}
+function rvTokens(s){s=String(s||'');const out=new Set();const paren=[...s.matchAll(/\(([^)]*)\)?/g)].map(m=>m[1]);const main=s.replace(/\([^)]*\)?/g,' ');
+ const add=x=>{const n=rvNorm(x);if(n.length>=2)out.add(n)};add(main);paren.forEach(p=>{add(p);p.split(/[\s,/&]+/).forEach(add)});
+ const words=main.replace(RV_TITLE,'').trim().split(/[\s,/&+]+/).filter(Boolean);if(words.length)add(words[0]);if(words.length>1)add(words.slice(0,2).join(''));return out}
+function rvBigram(a,b){if(a.length<2||b.length<2)return 0;const m=new Map();for(let i=0;i<a.length-1;i++){const k=a.slice(i,i+2);m.set(k,(m.get(k)||0)+1)}let hit=0;for(let i=0;i<b.length-1;i++){const k=b.slice(i,i+2);const c=m.get(k);if(c){hit++;m.set(k,c-1)}}return 2*hit/(a.length+b.length-2)}
+const rvGTok=new WeakMap();
+function rvGuestTokens(g){let t=rvGTok.get(g);if(!t){t=new Set([...rvTokens(g.name),...rvTokens(g.nick),...rvTokens(g.real)]);rvGTok.set(g,t)}return t}
+function rvScore(r,g){const A=rvTokens(r.name),B=rvGuestTokens(g);let best=0;
+ for(const a of A)for(const b of B){let s=0;if(a===b)s=a.length>=4?100:80;else if(Math.min(a.length,b.length)>=4&&(a.startsWith(b)||b.startsWith(a)))s=55;else{const d=rvBigram(a,b);if(d>=.7)s=Math.round(70*d)}if(s>best)best=s}
+ return best}
+function rvCandidates(r,taken){return S.st.guests.filter(g=>!g.removed||g.rsvp).map(g=>({g,s:rvScore(r,g)-(taken.has(g.id)?30:0)})).filter(x=>x.s>=40).sort((a,b)=>b.s-a.s).slice(0,5)}
+async function rvFetch(){
+ const k=remoteKey();if(!k){RV.err='เปิดหน้านี้จากลิงก์ที่มีรหัส (#k=) ก่อน';rvRender();return}
+ RV.busy=true;RV.err='';rvRender();
+ try{const r=await fetch(`${RSVP_URL}?export=1&k=${encodeURIComponent(k)}&_=${Date.now()}`,{cache:'no-store'});const d=await r.json();
+  if(!d.ok)throw new Error(d.error==='key'?'รหัสไม่ตรง':String(d.error||'ดึงไม่ได้'));
+  RV.rows=d.rows;RV.at=d.at||Date.now();try{localStorage.setItem('wn-rsvp-cache',JSON.stringify({rows:RV.rows,at:RV.at}))}catch{}
+ }catch(e){RV.err=/Unexpected token|JSON/.test(String(e))?'ยังดึงไม่ได้ · ต้องอัปเดตโค้ด Apps Script ก่อน (ดูวิธีในปุ่ม ⓘ)':'ดึงไม่ได้: '+(e.message||e)}
+ RV.busy=false;rvRender()}
+function rvInfo(r){const bits=[r.yes?`มา ${r.adults||0} ผู้ใหญ่${r.kids?` + เด็ก ${r.kids}`:''}`:(r.attending||'ไม่มา')];
+ if(r.t)bits.push('ตอบ '+new Date(r.t).toLocaleDateString('th-TH',{day:'numeric',month:'short'}));if(r.diet)bits.push('🍽 '+r.diet);if(r.note)bits.push('📝 '+r.note);if(r.from)bits.push('e-card ของ '+r.from);return bits}
+const rvFill=(g,r)=>{const main=r.name.replace(/\([^)]*\)?/g,' ').replace(/\s+/g,' ').trim(),par=(/\(([^)]*)\)?/.exec(r.name)||[])[1];return{...(g.real?{}:{real:main.slice(0,80)}),...(!g.nick&&par&&par.trim().length<=20?{nick:par.trim()}:{})}};
+const rvLink=r=>({k:rvKey(r),n:r.name.slice(0,80),y:!!r.yes,a:r.adults|0,c:r.kids|0,t:r.t|0,d:(r.diet||'').slice(0,60),o:(r.note||'').slice(0,200)});
+function rvMatch(k,gid){const r=(RV.rows||[]).find(x=>rvKey(x)===k),g=getG(gid);if(!r||!g)return;
+ commit(withGuests(gs=>gs.map(x=>x.id===gid?{...x,...rvFill(x,r),rsvp:rvLink(r)}:x.rsvp&&x.rsvp.k===k?{...x,rsvp:null}:x)),`จับคู่ RSVP «${r.name}» → «${g.name}»`)}
+function rvDiff(g){const r=g.rsvp;return r&&r.y&&(r.a!==adults(g)||r.c!==g.kids)}
+function rvTodo(){const done=new Set(S.st.guests.filter(g=>g.rsvp).map(g=>g.rsvp.k)),skip=new Set(S.st.rsvpSkip);return(RV.rows||[]).filter(r=>!done.has(rvKey(r))&&!skip.has(rvKey(r)))}
+function rvSure(){const out=[];const taken=new Set(S.st.guests.filter(g=>g.rsvp).map(g=>g.id));
+ for(const r of rvTodo()){const c=rvCandidates(r,taken);if(c.length&&c[0].s>=80&&(!c[1]||c[0].s-c[1].s>=15)&&!taken.has(c[0].g.id)){out.push([rvKey(r),c[0].g.id]);taken.add(c[0].g.id)}}return out}
+function rvBody(){
+ const rows=RV.rows||[],todo=rvTodo(),matched=S.st.guests.filter(g=>g.rsvp),skip=new Set(S.st.rsvpSkip),skipped=rows.filter(r=>skip.has(rvKey(r)));
+ const noreply=S.st.guests.filter(g=>!g.removed&&!g.rsvp);const diffs=matched.filter(rvDiff).length;
+ const taken=new Set(matched.map(g=>g.id));const sure=rvSure();
+ const tabs=[['todo','ยังไม่จับคู่',todo.length],['done','จับคู่แล้ว',matched.length],['noreply','แขกที่ยังไม่ตอบ',noreply.length],['skip','ข้าม',skipped.length]];
+ const gl=g=>`${esc(g.name)}${g.nick?` <small>(${esc(g.nick)})</small>`:''} <small>· ${g.removed?'ตัดออก':g.table?esc(TBL.get(g.table).label):'ยังไม่มีโต๊ะ'} · ${sideTH(g.side)}</small>`;
+ let list='';
+ if(RV.tab==='todo')list=todo.map(r=>{const k=rvKey(r),c=rvCandidates(r,taken);return `<div class="rv ${r.yes?'yes':'no'}"><div class="rvl"><b>${esc(r.name)}</b><small>${rvInfo(r).map(esc).join(' · ')}</small></div>
+  <div class="rvr">${c.length?c.slice(0,3).map((x,i)=>`<button class="rvok ${i?'':'top'}" data-rv-ok="${esc(k)}" data-gid="${x.g.id}" title="คะแนนใกล้เคียง ${x.s}">✓ ${gl(x.g)}${taken.has(x.g.id)?' <small class="warn">(มีคู่แล้ว)</small>':''}</button>`).join(''):'<span class="rvnone">ไม่พบชื่อที่ใกล้เคียงในผัง</span>'}
+  <div class="rvact"><input class="rvsearch" list="rvguests" data-rv-find="${esc(k)}" placeholder="ค้นชื่ออื่นในผัง…"><button class="btn sm" data-rv-new="${esc(k)}" data-side="groom">＋ ใหม่ เจ้าบ่าว</button><button class="btn sm" data-rv-new="${esc(k)}" data-side="bride">＋ ใหม่ เจ้าสาว</button><button class="btn sm ghost" data-rv-skip="${esc(k)}">ข้าม</button></div></div></div>`}).join('')||'<p class="emptytxt">จับคู่ครบแล้ว 🎉</p>';
+ else if(RV.tab==='done')list=matched.sort((a,b)=>(rvDiff(b)-rvDiff(a))||(a.rsvp.y-b.rsvp.y)).map(g=>{const r=g.rsvp;const d=rvDiff(g);return `<div class="rv ${r.y?'yes':'no'}"><div class="rvl"><b>${esc(r.n)}</b> → ${gl(g)}<small>${r.y?`RSVP มา ${r.a} ผู้ใหญ่${r.c?` + เด็ก ${r.c}`:''}`:'RSVP ไม่มา'}${d?` · <b class="warn">ในผังลง ${adults(g)} ผู้ใหญ่${g.kids?` + เด็ก ${g.kids}`:''}</b>`:''}${r.d?' · 🍽 '+esc(r.d):''}</small></div>
+  <div class="rvact">${d?`<button class="btn sm primary" data-rv-count="${g.id}">ใช้จำนวนตาม RSVP</button>`:''}${!r.y&&!g.removed?`<button class="btn sm" data-rv-cut="${g.id}">ตัดออกจากผัง (คืนที่นั่ง)</button>`:''}<button class="btn sm ghost" data-rv-unlink="${g.id}">ยกเลิกคู่</button></div></div>`}).join('')||'<p class="emptytxt">ยังไม่มีคู่ที่จับแล้ว</p>';
+ else if(RV.tab==='noreply')list=noreply.sort((a,b)=>tord(a.table,a.removed)-tord(b.table,b.removed)).map(g=>`<div class="rv plain"><div class="rvl">${gl(g)}${g.real?`<small>${esc(g.real)}</small>`:''}</div></div>`).join('')||'<p class="emptytxt">ทุกคนในผังตอบแล้ว</p>';
+ else list=skipped.map(r=>`<div class="rv plain"><div class="rvl"><b>${esc(r.name)}</b><small>${rvInfo(r).map(esc).join(' · ')}</small></div><div class="rvact"><button class="btn sm ghost" data-rv-unskip="${esc(rvKey(r))}">เอากลับ</button></div></div>`).join('')||'<p class="emptytxt">ไม่มี</p>';
+ return `<div class="rvtop"><button class="btn primary" data-rv-fetch ${RV.busy?'disabled':''}>${RV.busy?'กำลังดึง…':'↻ ดึง RSVP ล่าสุด'}</button>
+  <span class="rvmeta">${RV.at?`ดึงล่าสุด ${new Date(RV.at).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${rows.length} คำตอบ (มา ${rows.filter(r=>r.yes).length} · ไม่มา ${rows.filter(r=>!r.yes).length})`:'ยังไม่ได้ดึง'}${diffs?` · <b class="warn">จำนวนคนไม่ตรง ${diffs}</b>`:''}</span>
+  <span class="sp"></span><button class="icon" data-rv-help title="วิธีตั้งค่า">ⓘ</button></div>
+  ${RV.err?`<p class="rverr">${esc(RV.err)}</p>`:''}
+  <div class="rvtabs">${tabs.map(([v,t,n])=>`<button class="chip ${RV.tab===v?'on':''}" data-rv-tab="${v}">${t} <b>${n}</b></button>`).join('')}
+  ${RV.tab==='todo'&&sure.length?`<span class="sp"></span><button class="btn sm primary" data-rv-sure>✓ ยืนยันคู่ที่มั่นใจทั้งหมด (${sure.length})</button>`:''}</div>
+  <div class="rvlist">${list}</div>
+  <datalist id="rvguests">${S.st.guests.filter(g=>!g.removed).map(g=>`<option value="${esc(g.name+(g.nick?' ('+g.nick+')':'')+' · '+(g.table?TBL.get(g.table).label:'ยังไม่มีโต๊ะ'))}"></option>`).join('')}</datalist>`}
+let rvModal=null;
+function rvRender(){if(!rvModal||!document.body.contains(rvModal))return;const box=rvModal.querySelector('.rvbody');const y=box.querySelector('.rvlist')?.scrollTop||0;box.innerHTML=rvBody();const l=box.querySelector('.rvlist');if(l)l.scrollTop=y}
+function openRsvp(){
+ rvModal=openModal(`<div class="dlg rvdlg"><h2>🔗 จับคู่ RSVP กับรายชื่อในผัง</h2><p class="desc">ผูกแต่ละคำตอบ RSVP กับแขก 1 คน · คู่ที่ยืนยันแล้วระบบจำไว้ ดึงใหม่ก็ไม่ต้องทำซ้ำ · ถ้าแขกยังไม่มีชื่อจริง จะใช้ชื่อที่กรอก RSVP ใส่ให้ (ชื่อในวงเล็บไปเป็นชื่อเล่น)</p><div class="rvbody"></div><div class="foot"><span class="sp"></span><button class="btn" data-m="close">ปิด</button></div></div>`);
+ rvRender();
+ rvModal.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+  if('rvFetch' in D)rvFetch();
+  else if(D.rvTab){RV.tab=D.rvTab;rvRender()}
+  else if(D.rvOk){rvMatch(D.rvOk,D.gid);setTimeout(rvRender,30)}
+  else if('rvSure' in D){const pairs=rvSure();const rows=new Map((RV.rows||[]).map(r=>[rvKey(r),r]));const m=new Map(pairs.map(([k,gid])=>[gid,rows.get(k)]));
+   commit(withGuests(gs=>gs.map(x=>m.has(x.id)?{...x,...rvFill(x,m.get(x.id)),rsvp:rvLink(m.get(x.id))}:x)),`จับคู่ RSVP ที่มั่นใจ ${pairs.length} คู่`);setTimeout(rvRender,30)}
+  else if(D.rvNew){const r=(RV.rows||[]).find(x=>rvKey(x)===D.rvNew);if(!r)return;const side=D.side==='bride'?'bride':'groom';
+   const g=normGuest({id:uid(),name:r.name.slice(0,60),group:'ตอบ RSVP (ใหม่)',side,base:Math.max(1,r.adults||1),plus:0,kids:r.kids||0,kidsCut:0,table:null,removed:!r.yes,note:'',real:''},0);g.rsvp=rvLink(r);
+   commit(withGuests(gs=>[...gs,g]),`เพิ่ม «${g.name}» จาก RSVP (ฝั่ง${side==='bride'?'เจ้าสาว':'เจ้าบ่าว'}${r.yes?' · ยังไม่มีโต๊ะ':' · ตอบไม่มา'})`);setTimeout(rvRender,30)}
+  else if(D.rvSkip){commit({...S.st,rsvpSkip:[...S.st.rsvpSkip,D.rvSkip]},'ข้ามคำตอบ RSVP 1 แถว');setTimeout(rvRender,30)}
+  else if(D.rvUnskip){commit({...S.st,rsvpSkip:S.st.rsvpSkip.filter(x=>x!==D.rvUnskip)},'เอาคำตอบ RSVP กลับมา');setTimeout(rvRender,30)}
+  else if(D.rvUnlink){const g=getG(D.rvUnlink);commit(withGuests(gs=>gs.map(x=>x.id===D.rvUnlink?{...x,rsvp:null}:x)),`ยกเลิกคู่ RSVP «${g?g.name:''}»`);setTimeout(rvRender,30)}
+  else if(D.rvCount){const g=getG(D.rvCount);if(!g)return;const r=g.rsvp;const base=Math.min(g.base,Math.max(1,r.a));
+   commit(withGuests(gs=>gs.map(x=>x.id===g.id?normGuest({...x,base,plus:Math.max(0,r.a-base),kids:r.c},0):x)),`«${g.name}» ใช้จำนวนตาม RSVP: ${r.a} ผู้ใหญ่${r.c?` + เด็ก ${r.c}`:''}`);setTimeout(rvRender,30)}
+  else if(D.rvCut){const g=getG(D.rvCut);commit(withGuests(gs=>gs.map(x=>x.id===D.rvCut?{...x,removed:true,table:null}:x)),`ตัด «${g?g.name:''}» ออก (ตอบ RSVP ไม่มา)`);setTimeout(rvRender,30)}
+  else if('rvHelp' in D){const h=rvModal.querySelector('.rvhelp');if(h){h.remove();return}rvModal.querySelector('.rvbody').insertAdjacentHTML('afterbegin',`<div class="rvhelp"><b>ตั้งค่าครั้งเดียว (ปุ่มดึง RSVP ต้องใช้ Apps Script รุ่นใหม่)</b><ol>
+   <li>เปิดชีต RSVP → ส่วนขยาย → Apps Script</li><li>ลบโค้ดเดิม วางโค้ดใหม่ทั้งไฟล์จาก tools/rsvp-apps-script.gs → บันทึก</li>
+   <li>ทำให้ใช้งานได้ → <b>จัดการการทำให้ใช้งานได้</b> → รูปดินสอ → เวอร์ชัน: <b>เวอร์ชันใหม่</b> → ทำให้ใช้งานได้ (ลิงก์เดิมไม่เปลี่ยน ฟอร์ม RSVP ใช้ได้เหมือนเดิม)</li></ol></div>`)}
+ });
+ rvModal.addEventListener('change',e=>{const t=e.target;if(!t.dataset.rvFind)return;const v=t.value;const g=S.st.guests.find(x=>!x.removed&&(x.name+(x.nick?' ('+x.nick+')':'')+' · '+(x.table?TBL.get(x.table).label:'ยังไม่มีโต๊ะ'))===v);
+  if(!g){if(v)toast('เลือกชื่อจากรายการที่ขึ้นมา',{kind:'warn'});return}rvMatch(t.dataset.rvFind,g.id);setTimeout(rvRender,30)});
+ if(!RV.rows)rvFetch();
+}
 function openFavorTypes(){
  let list=S.st.favorTypes.map(x=>({...x}));
  const used=id=>S.st.guests.filter(g=>g.favor===id).length;
@@ -1451,8 +1557,8 @@ function export3D(){const D=derive();const lab=t=>t.kind==='long'?`Long ${t.id}`
  const tables=TABLES.map(t=>{const gs=D.byTable.get(t.id);const m=new Map();for(const g of gs)m.set(g.group,(m.get(g.group)||0)+people(g));return{id:t.id,label:lab(t),kind:t.kind,side:t.side,cap:t.capacity,used:D.load.get(t.id),extra:t.extra,groups:[...m],guests:gs.map(g=>({name:g.name,real:g.real||'',group:g.group,people:people(g)}))}});
  const um=new Map();for(const g of D.unassigned)um.set(g.group,(um.get(g.group)||0)+people(g));
  download('seating-3d.json',JSON.stringify({generatedAt:new Date().toISOString(),totalTables:TABLES.filter(t=>t.kind!=='long').length,extra5:!!S.st.extra5,tables,unassigned:[...um],unassignedP:sumP(D.unassigned)},null,1),'application/json')}
-function csvText(){const rows=S.st.guests.map((g,i)=>({g,i})).sort((a,b)=>tord(a.g.table,a.g.removed)-tord(b.g.table,b.g.removed)||a.i-b.i).map(({g})=>[sideTH(g.side),g.group,g.name,g.real||'',g.base,g.plus,g.kids,g.kidsCut,people(g),tlabel(g),g.removed?'ตัดออก':g.table?'จัดโต๊ะแล้ว':'ยังไม่จัดโต๊ะ',g.note||'',g.seat||'',favName(g.favor),g.favorGot?'รับแล้ว':'',g.lucky?`'${g.lucky}`:'',g.band?BANDMAP.get(g.band).name:'',g.arrived?hmT(g.arrived):'',g.nick||'',g.card?'✓':'',g.room||'']);
- return '﻿'+[['ฝั่ง','กลุ่ม','ชื่อ','ชื่อจริง','คนในชื่อ','ผู้ติดตาม','เด็กที่นับ','เด็กที่ตัดออก','จำนวนคน','โต๊ะ','สถานะ','หมายเหตุ','ที่นั่ง','ของชำร่วย','รับของแล้ว','เลขนำโชค','สายรัดข้อมือ','มาถึง','ชื่อเล่น','Card','ห้องพัก'],...rows].map(r=>r.map(csvCell).join(',')).join('\n')+'\n'}
+function csvText(){const rows=S.st.guests.map((g,i)=>({g,i})).sort((a,b)=>tord(a.g.table,a.g.removed)-tord(b.g.table,b.g.removed)||a.i-b.i).map(({g})=>[sideTH(g.side),g.group,g.name,g.real||'',g.base,g.plus,g.kids,g.kidsCut,people(g),tlabel(g),g.removed?'ตัดออก':g.table?'จัดโต๊ะแล้ว':'ยังไม่จัดโต๊ะ',g.note||'',g.seat||'',favName(g.favor),g.favorGot?'รับแล้ว':'',g.lucky?`'${g.lucky}`:'',g.band?BANDMAP.get(g.band).name:'',g.arrived?hmT(g.arrived):'',g.nick||'',g.card?'✓':'',g.room||'',g.rsvp?(g.rsvp.y?`มา ${g.rsvp.a}${g.rsvp.c?'+'+g.rsvp.c:''}`:'ไม่มา'):'ยังไม่ตอบ',g.rsvp?g.rsvp.n:'',g.rsvp?g.rsvp.d:'']);
+ return '﻿'+[['ฝั่ง','กลุ่ม','ชื่อ','ชื่อจริง','คนในชื่อ','ผู้ติดตาม','เด็กที่นับ','เด็กที่ตัดออก','จำนวนคน','โต๊ะ','สถานะ','หมายเหตุ','ที่นั่ง','ของชำร่วย','รับของแล้ว','เลขนำโชค','สายรัดข้อมือ','มาถึง','ชื่อเล่น','Card','ห้องพัก','RSVP','ชื่อที่กรอก RSVP','อาหาร (RSVP)'],...rows].map(r=>r.map(csvCell).join(',')).join('\n')+'\n'}
 function exportCSV(){download('ที่นั่ง-วนิดา-ณัฐกรณ์.csv',csvText(),'text/csv;charset=utf-8')}
 function parseCSV(text){text=text.replace(/^﻿/,'');const delim=(text.split('\n')[0].match(/\t/g)||[]).length>(text.split('\n')[0].match(/,/g)||[]).length?'\t':',';
  const rows=[];let row=[],cur='',q=false;for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c==='"'){if(text[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}else if(c==='"')q=true;else if(c===delim){row.push(cur);cur=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cur);rows.push(row);row=[];cur=''}else cur+=c}
@@ -1563,6 +1669,7 @@ app.addEventListener('click',e=>{
   case 'favgot':{const g=getG(el.dataset.gid);if(!g)break;commit(withGuests(gs=>gs.map(x=>x.id===g.id?{...x,favorGot:!x.favorGot}:x)),`«${g.name}» ${g.favorGot?'ยังไม่ได้รับ':'รับ'}ของชำร่วยแล้ว`);break}
   case 'band':{const g=getG(el.dataset.gid);if(!g)break;const nb=g.band===v?'':v;commit(withGuests(gs=>gs.map(x=>x.id===g.id?{...x,band:nb}:x)),nb?`«${g.name}» สาย${BANDMAP.get(nb).name} · ${BANDMAP.get(nb).label}`:`ล้างสายรัด «${g.name}»`);break}
   case 'fav-types':openFavorTypes();break;
+  case 'rsvp':openRsvp();break;
   case 'checkin':openCheckin(el.dataset.gid);break;
   case 'walkin-new':openCheckin(null,S.query);break;
   case 'lucky-gen':luckyGen();break;

@@ -500,6 +500,31 @@ body.has-bulk #app{padding-bottom:64px}
 .sheet td.rvc{width:64px;text-align:center;font-size:12.5px;white-space:nowrap}
 .rvy{color:var(--forest);font-weight:600}.rvy.diff{color:var(--warn)}.rvn{color:#A08A80}.rv0{color:#CFC6C0}
 @media (max-width:760px){.rv{grid-template-columns:1fr}}
+.lsdlg{max-width:1040px;width:min(1040px,97vw)}
+.lshead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}.lshead .sp{flex:1}
+.lsinfo{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#F6F1EC;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:13.5px;min-height:38px}.lsinfo .sp{flex:1}
+.lswrap{display:grid;grid-template-columns:230px 1fr;gap:12px;max-height:min(66vh,760px)}
+.lsun{overflow:auto;border:1px dashed var(--border);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:5px;background:#FCFBFA}
+.lsun h4{margin:0 0 2px;font-size:13px;color:var(--mfg)}
+.lschip{font:inherit;text-align:left;border:1px solid var(--border);border-left:5px solid var(--gc);background:#fff;border-radius:9px;padding:5px 8px;cursor:pointer;font-size:13.5px}
+.lschip span{font-size:11.5px;background:var(--muted);border-radius:6px;padding:0 5px;color:var(--mfg)}.lschip small{display:block;font-size:11.5px;color:var(--mfg)}
+.lschip.sel{outline:2px solid var(--plum);background:#FFF5F8}
+.lstable{overflow:auto;background:#F3ECE4;border-radius:14px;padding:8px}
+.lsend{text-align:center;font-size:12px;color:var(--mfg);padding:2px}
+.lsgrid{display:grid;grid-template-columns:1fr 34px 1fr;gap:4px 0;align-items:stretch}
+.lsmid{background:#E2D6C9;display:flex;align-items:center;justify-content:center;font-size:11px;color:#8B7B6E}
+.lseat{position:relative;font:inherit;text-align:left;min-height:46px;border:1px solid #E0D5CA;background:#FFFDFB;border-radius:10px;padding:5px 8px 5px 30px;cursor:pointer;margin:0 6px;overflow:hidden}
+.lseat .lsn{position:absolute;left:7px;top:6px;font-size:11px;color:#A59486;font-variant-numeric:tabular-nums}
+.lseat b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lseat small{display:block;font-size:11px;color:var(--mfg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lseat.on{border-left:5px solid var(--gc);background:color-mix(in srgb,var(--gc) 10%,#fff)}
+.lseat .lse{color:#C2B4A8;margin-top:6px}
+.lseat.sel{outline:3px solid var(--plum);outline-offset:-1px}
+.lseat.hot{box-shadow:0 0 0 2px #E8B77A inset}
+.lseat.drop{border-style:dashed;border-color:var(--plum);background:#FFF5F8}
+.lsx{margin:0 6px}
+.lsbtn{display:block;margin-top:6px;font:inherit;font-size:11.5px;border:1px solid var(--border);background:#fff;border-radius:8px;padding:3px 6px;cursor:pointer;white-space:nowrap}
+@media (max-width:760px){.lswrap{grid-template-columns:1fr;max-height:none}.lsun{flex-direction:row;flex-wrap:wrap;max-height:150px}.lstable{max-height:60vh}.lseat{margin:0 3px;padding-left:24px}.lseat .lsn{left:5px}}
 /* print */
 #print{display:none}
 @media print{
@@ -527,6 +552,11 @@ body.has-bulk #app{padding-bottom:64px}
  #print .cp.blank .line{align-self:stretch;text-align:left;font-size:7.5pt;font-weight:400;color:#8a7f83;border-bottom:.2mm solid #b9b0aa;padding-top:1.6mm;line-height:1.1}
  #print .cpf{margin-top:auto;font-size:6pt;color:#8a7f83;letter-spacing:.02em}
 
+ #print .lsprint{width:100%;border-collapse:collapse;font-size:10.5pt}
+ #print .lsprint td,#print .lsprint th{border:.2mm solid #bbb;padding:1.6mm 2mm;height:7mm}
+ #print .lsprint .pm{width:9mm;text-align:center;color:#888;background:#f3eee9}
+ #print .lsprint .pn{display:inline-block;min-width:7mm;color:#888;font-size:9pt}
+ #print .ps{color:#555;font-size:9.5pt}
  #print .r{text-align:right}
 }
 /* responsive */
@@ -1098,7 +1128,7 @@ function drawerHTML(D){
  cands.sort((a,b)=>(a.side===t.side?0:1)-(b.side===t.side?0:1)||(tgSet.has(a.group)?0:1)-(tgSet.has(b.group)?0:1)||D.gidx.get(a.group)-D.gidx.get(b.group));
  const shown=cands.slice(0,60);
  const cl=shown.map(g=>{const p=people(g);return `<div class="cand ${g.side!==t.side?'other':''}"><div class="gmain"><div class="gname">${esc(g.name)} <span class="num" style="color:var(--mfg)">${p} คน</span></div><div class="gmeta">${esc(g.group)} · ${sideTH(g.side)}${g.side!==t.side?' (ข้ามฝั่ง)':''}</div></div><button class="btn xs ${p>free?'danger':''}" data-act="drawer-add" data-gid="${g.id}">＋ ใส่โต๊ะนี้</button></div>`}).join('');
- return `<section class="drawer" data-drop="table:${t.id}"><div class="dh"><div><h3>${t.label}</h3><div class="sec">${sideTH(t.side)} · ${t.kind==='vip'?'โต๊ะ VIP':t.kind==='long'?'โต๊ะยาว':'โต๊ะกลม'}</div></div><span class="sp"></span><button class="btn sm" data-act="drawer-close">✕ ปิด</button></div>
+ return `<section class="drawer" data-drop="table:${t.id}"><div class="dh"><div><h3>${t.label}</h3><div class="sec">${sideTH(t.side)} · ${t.kind==='vip'?'โต๊ะ VIP':t.kind==='long'?'โต๊ะยาว':'โต๊ะกลม'}</div></div><span class="sp"></span>${t.kind==='long'?`<button class="btn sm primary" data-act="longseat" data-tid="${t.id}">🪑 จัดที่นั่ง</button>`:''}<button class="btn sm" data-act="drawer-close">✕ ปิด</button></div>
  ${t.kind==='round'?`<div class="capctl"><span>ที่นั่งโต๊ะนี้</span><div class="seg">${[8,9,10].map(n=>`<button class="${t.capacity===n?'on':''}" data-act="setcap" data-tid="${t.id}" data-v="${n}">${n}</button>`).join('')}</div><button class="linkbtn" data-act="setcap-all" data-v="${t.capacity}" title="ตั้งโต๊ะจีนธรรมดาทุกโต๊ะ (9–45) เป็นค่านี้">ใช้ ${t.capacity} ที่กับทุกโต๊ะธรรมดา</button></div>`:''}
  <div><div class="meter" style="height:8px"><i style="width:${Math.min(100,used/t.capacity*100)}%;${used>t.capacity?'background:var(--danger)':t.side==='groom'?'background:var(--sage)':''}"></i></div><div class="sec num" style="${used>t.capacity?'color:var(--danger);font-weight:600':''}">นั่ง ${used}/${t.capacity} คน · ${free>=0?`ว่าง ${free} ที่`:`เกิน ${-free} คน`}</div></div>
  <div class="dl" data-sk="drawer-list">${members}</div>
@@ -1240,7 +1270,7 @@ function sheetHTML(D){
   <td>${inp(g,'room')}</td><td>${bandSel(g)}</td><td>${inp(g,'note')}</td><td class="gc">${inp(g,'group')}</td>
   <td><select class="shc mv" data-chg="cell" data-f="table" data-gid="${g.id}" data-col="table" data-fk="s-${g.id}-table" title="ย้ายโต๊ะ">${tableOptions(D,g.table||'unassigned',people(g),g.id,true)}</select></td></tr>`;
  const block=(key,label,sub,cls,rows,side)=>{const n=rows.length+1;
-  return rows.map((g,i)=>(i?'':`<tr class="shgap"><td colspan="14"></td></tr>`)+row(g).replace('<tr class="shr"',`<tr class="shr${i?'':' first'}"`).replace('<td class="sticky2">',(i?'':`<td class="tlab ${cls}" rowspan="${n}"><b>${esc(label)}</b><small>${sub}</small></td>`)+'<td class="sticky2">')).join('')
+  return rows.map((g,i)=>(i?'':`<tr class="shgap"><td colspan="14"></td></tr>`)+row(g).replace('<tr class="shr"',`<tr class="shr${i?'':' first'}"`).replace('<td class="sticky2">',(i?'':`<td class="tlab ${cls}" rowspan="${n}"><b>${esc(label)}</b><small>${sub}</small>${/long/.test(cls)?`<button class="lsbtn" data-act="longseat" data-tid="${esc(key)}">🪑 จัดที่นั่ง</button>`:''}</td>`)+'<td class="sticky2">')).join('')
    +(rows.length?'':`<tr class="shgap"><td colspan="14"></td></tr>`)
    +`<tr class="shadd${rows.length?'':' first'}">${rows.length?'':`<td class="tlab ${cls}"><b>${esc(label)}</b><small>${sub}</small></td>`}<td colspan="13"><input data-shadd="${esc(key)}" data-side="${side}" data-fk="shadd-${esc(key)}" placeholder="＋ เพิ่มชื่อใน${esc(label)}  (เช่น  พี่ต้น +1)"></td></tr>`};
  const body=groups.map(({t,rows})=>{const used=D.load.get(t.id)||0;return block(t.id,t.label,`${used}/${t.capacity}${used>t.capacity?' เกิน':''}`,`${t.kind} ${t.side}${used>t.capacity?' over':''}`,rows,t.side)}).join('')
@@ -1336,6 +1366,78 @@ function openRsvp(){
  rvModal.addEventListener('change',e=>{const t=e.target;if(!t.dataset.rvFind)return;const v=t.value;const g=S.st.guests.find(x=>!x.removed&&(x.name+(x.nick?' ('+x.nick+')':'')+' · '+(x.table?TBL.get(x.table).label:'ยังไม่มีโต๊ะ'))===v);
   if(!g){if(v)toast('เลือกชื่อจากรายการที่ขึ้นมา',{kind:'warn'});return}rvMatch(t.dataset.rvFind,g.id);setTimeout(rvRender,30)});
  if(!RV.rows)rvFetch();
+}
+/* --- จัดที่นั่งโต๊ะยาว: เลข 1..N · คี่ = แถวซ้าย คู่ = แถวขวา · k กับ k±1 (คู่คี่แถวเดียวกัน) นั่งตรงข้าม · k±2 นั่งข้างกัน --- */
+const LS={tid:null,sel:null};
+const lsRow=k=>Math.ceil(k/2),lsOpp=k=>k%2?k+1:k-1;
+const lsParse=g=>String(g.seat||'').split(/[,\s]+/).map(x=>parseInt(x,10)).filter(Number.isFinite);
+function lsMap(t){const n=t.capacity,occ=new Map(),seated=new Map(),conf=[];
+ const gs=S.st.guests.filter(g=>!g.removed&&g.table===t.id);
+ for(const g of gs){const want=people(g);const mine=[];for(const k of lsParse(g)){if(mine.length>=want)break;if(k<1||k>n||mine.includes(k))continue;if(occ.has(k)){conf.push(g);continue}occ.set(k,{g,i:mine.length});mine.push(k)}seated.set(g.id,mine)}
+ const un=gs.filter(g=>seated.get(g.id).length<people(g));return{n,occ,seated,un,gs,conf}}
+function lsLabel(g,i){const parts=g.name.replace(/\s*\([^)]*\)?/g,'').split(/\s*\+\s*/).map(x=>x.trim()).filter(Boolean);if(parts.length>1&&i<parts.length)return parts[i];if(!i)return g.name;const sn=parts[0]||g.name;return i<adults(g)?`+${i} · ${sn}`:`เด็ก · ${sn}`}
+function lsSave(changes,msg){/* changes: Map gid -> seat list */
+ commit(withGuests(gs=>gs.map(g=>changes.has(g.id)?{...g,seat:changes.get(g.id).sort((a,b)=>a-b).join(',')}:g)),msg);setTimeout(lsRender,20)}
+function lsTapSeat(k){const t=TBL.get(LS.tid),M=lsMap(t),cur=M.occ.get(k),sel=LS.sel;
+ if(sel&&sel.type==='guest'){/* วางคนที่ยังไม่มีที่ เริ่มที่เก้าอี้นี้ แล้วไล่ลงแถวเดียวกัน */
+  const g=getG(sel.gid);if(!g)return;if(cur){LS.sel={type:'seat',k};lsRender();return}
+  const mine=[...M.seated.get(g.id)],need=people(g)-mine.length;let p=k;const add=[];
+  while(add.length<need&&p<=M.n){if(!M.occ.has(p))add.push(p);else if(add.length)break;p+=2}
+  LS.sel=null;lsSave(new Map([[g.id,[...mine,...add]]]),`«${g.name}» นั่ง ${add.join(', ')}${add.length<need?` · ยังเหลือ ${need-add.length} คนไม่มีที่ (เก้าอี้ถัดไปมีคนนั่ง)`:''}`);return}
+ if(sel&&sel.type==='seat'){if(sel.k===k){LS.sel=null;lsRender();return}
+  const a=M.occ.get(sel.k);if(!a){LS.sel=cur?{type:'seat',k}:null;lsRender();return}
+  const ch=new Map();
+  if(cur&&cur.g.id===a.g.id){LS.sel=null;lsRender();return}
+  ch.set(a.g.id,M.seated.get(a.g.id).map(x=>x===sel.k?k:x));
+  if(cur)ch.set(cur.g.id,M.seated.get(cur.g.id).map(x=>x===k?sel.k:x));
+  LS.sel=null;lsSave(ch,cur?`สลับที่ ${sel.k} ↔ ${k}`:`ย้าย ${lsLabel(a.g,a.i)} ไปที่ ${k}`);return}
+ LS.sel=cur?{type:'seat',k}:null;lsRender()}
+function lsAuto(){const t=TBL.get(LS.tid),M=lsMap(t);if(!M.un.length){toast('ทุกคนมีที่นั่งแล้ว');return}
+ const free=[];for(let c=1;c<=2;c++)for(let r=1;r<=Math.ceil(M.n/2);r++){const k=(r-1)*2+c;if(k<=M.n&&!M.occ.has(k))free.push(k)}
+ const order=[...M.un].sort((a,b)=>a.group.localeCompare(b.group,'th')||S.st.guests.indexOf(a)-S.st.guests.indexOf(b));
+ const ch=new Map();let left=0;for(const g of order){const mine=[...M.seated.get(g.id)],need=people(g)-mine.length;const add=free.splice(0,need);left+=need-add.length;ch.set(g.id,[...mine,...add])}
+ lsSave(ch,`จัดที่นั่งให้ ${order.length} รายชื่อ (เรียงตามกลุ่ม)${left?` · ที่ไม่พอ ${left} คน`:''}`)}
+function lsBody(){
+ const t=TBL.get(LS.tid);if(!t)return'';const M=lsMap(t),rows=Math.ceil(M.n/2),sel=LS.sel;
+ const selK=sel&&sel.type==='seat'?sel.k:null,hot=new Set(selK?[lsOpp(selK),selK-2,selK+2]:[]);
+ const seatBtn=k=>{if(k>M.n)return'<div class="lsx"></div>';const o=M.occ.get(k);
+  return `<button class="lseat${o?' on':''}${selK===k?' sel':''}${hot.has(k)?' hot':''}${!o&&sel&&sel.type==='guest'?' drop':''}" data-ls-seat="${k}" draggable="${o?'true':'false'}"${o?` style="--gc:${gcolor(o.g.group)}"`:''}>
+   <span class="lsn">${k}</span>${o?`<b>${esc(lsLabel(o.g,o.i))}</b><small>${esc(o.g.group||'')}</small>`:'<small class="lse">ว่าง</small>'}</button>`};
+ let grid='';for(let r=1;r<=rows;r++)grid+=`${seatBtn(r*2-1)}<div class="lsmid">${r}</div>${seatBtn(r*2)}`;
+ let info='แตะชื่อจากรายการ แล้วแตะเก้าอี้ว่างเพื่อให้นั่ง · แตะคนในโต๊ะ แล้วแตะเก้าอี้อื่นเพื่อย้าย (ถ้ามีคนจะสลับกัน)';
+ if(selK){const o=M.occ.get(selK),nm=k=>{const x=M.occ.get(k);return x?esc(lsLabel(x.g,x.i)):'ว่าง'};
+  info=`<b>${esc(lsLabel(o.g,o.i))}</b> ที่ ${selK} · ข้าง: ${selK>2?nm(selK-2):'—'} / ${selK+2<=M.n?nm(selK+2):'—'} · ตรงข้าม: ${lsOpp(selK)<=M.n?nm(lsOpp(selK)):'—'} <span class="sp"></span><button class="btn sm" data-ls-up="${selK}">ลุกออก</button><button class="btn sm ghost" data-ls-cancel>ยกเลิก</button>`}
+ else if(sel&&sel.type==='guest'){const g=getG(sel.gid);info=`เลือก <b>${esc(g.name)}</b> (${people(g)-M.seated.get(g.id).length} คน) · แตะเก้าอี้ว่างที่จะให้นั่ง คนที่มาด้วยจะนั่งถัดลงไปแถวเดียวกัน <span class="sp"></span><button class="btn sm ghost" data-ls-cancel>ยกเลิก</button>`}
+ const sat=[...M.occ.values()].length,tot=M.gs.reduce((a,g)=>a+people(g),0);
+ const chips=M.un.map(g=>{const u=people(g)-M.seated.get(g.id).length;return `<button class="lschip${sel&&sel.type==='guest'&&sel.gid===g.id?' sel':''}" data-ls-g="${g.id}" draggable="true" style="--gc:${gcolor(g.group)}"><b>${esc(g.name)}</b>${u>1?` <span>${u} คน</span>`:''}<small>${esc(g.group||'')}</small></button>`}).join('');
+ return `<div class="lshead"><span>นั่งแล้ว <b>${sat}</b>/${tot} คน · เก้าอี้ ${M.n} ตัว (ว่าง ${M.n-sat})</span>${M.conf.length?`<span class="warn">ที่นั่งชนกัน ${M.conf.length} รายชื่อ (อยู่ในรายการยังไม่มีที่)</span>`:''}<span class="sp"></span>
+  <button class="btn sm primary" data-ls-auto ${M.un.length?'':'disabled'}>✨ จัดให้คนที่ยังไม่มีที่</button><button class="btn sm" data-ls-clear>ล้างที่นั่งทั้งโต๊ะ</button><button class="btn sm" data-ls-print>🖨 พิมพ์ผัง</button></div>
+  <div class="lsinfo">${info}</div>
+  <div class="lswrap"><aside class="lsun" data-ls-drop="un"><h4>ยังไม่มีที่ (${M.un.length})</h4>${chips||'<p class="emptytxt">ทุกคนมีที่นั่งแล้ว</p>'}</aside>
+  <div class="lstable"><div class="lsend">ต้นโต๊ะ</div><div class="lsgrid">${grid}</div><div class="lsend">ท้ายโต๊ะ</div></div></div>`}
+let lsModal=null;
+function lsRender(){if(!lsModal||!document.body.contains(lsModal))return;const b=lsModal.querySelector('.lsbody'),tb=b.querySelector('.lstable'),y=tb?tb.scrollTop:0,wy=b.querySelector('.lswrap')?.scrollTop||0;b.innerHTML=lsBody();const t2=b.querySelector('.lstable');if(t2)t2.scrollTop=y;const w2=b.querySelector('.lswrap');if(w2)w2.scrollTop=wy}
+function lsPrint(){const t=TBL.get(LS.tid),M=lsMap(t),rows=Math.ceil(M.n/2);const c=k=>{const o=M.occ.get(k);return k>M.n?'<td></td>':`<td><span class="pn">${k}</span> ${o?esc(lsLabel(o.g,o.i)):''}</td>`};
+ let tr='';for(let r=1;r<=rows;r++)tr+=`<tr>${c(r*2-1)}<td class="pm">${r}</td>${c(r*2)}</tr>`;
+ doPrint('long',`<h1>${esc(t.label)} · ผังที่นั่ง</h1><p class="ps">${sideTH(t.side)} · นั่งแล้ว ${M.occ.size} คน · เลขคี่ = แถวซ้าย เลขคู่ = แถวขวา · เลขในแถวเดียวกันนั่งตรงข้ามกัน</p><table class="lsprint"><thead><tr><th>แถวซ้าย</th><th></th><th>แถวขวา</th></tr></thead><tbody>${tr}</tbody></table>${M.un.length?`<p class="ps">ยังไม่มีที่: ${M.un.map(g=>esc(g.name)).join(', ')}</p>`:''}`)}
+function openLongSeats(tid){
+ const t=TBL.get(tid);if(!t||t.kind!=='long')return;LS.tid=tid;LS.sel=null;
+ lsModal=openModal(`<div class="dlg lsdlg"><h2>🪑 ${esc(t.label)} · จัดที่นั่ง</h2><div class="lsbody"></div><div class="foot"><span class="sp"></span><button class="btn" data-m="close">เสร็จ</button></div></div>`);
+ lsRender();
+ lsModal.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+  if(D.lsSeat)lsTapSeat(+D.lsSeat);
+  else if(D.lsG){LS.sel=LS.sel&&LS.sel.type==='guest'&&LS.sel.gid===D.lsG?null:{type:'guest',gid:D.lsG};lsRender()}
+  else if('lsCancel' in D){LS.sel=null;lsRender()}
+  else if(D.lsUp){const k=+D.lsUp,M=lsMap(TBL.get(LS.tid)),o=M.occ.get(k);if(!o)return;LS.sel=null;lsSave(new Map([[o.g.id,M.seated.get(o.g.id).filter(x=>x!==k)]]),`${lsLabel(o.g,o.i)} ลุกจากที่ ${k}`)}
+  else if('lsAuto' in D)lsAuto();
+  else if('lsClear' in D){const M=lsMap(TBL.get(LS.tid));confirmBox('ล้างที่นั่งทั้งโต๊ะ?',`ทุกคนใน ${esc(TBL.get(LS.tid).label)} จะกลับไปอยู่รายการ «ยังไม่มีที่» (ยังอยู่โต๊ะนี้) · ย้อนกลับได้`,'ล้าง',true,()=>{LS.sel=null;lsSave(new Map(M.gs.map(g=>[g.id,[]])),`ล้างที่นั่ง ${TBL.get(LS.tid).label}`)})}
+  else if('lsPrint' in D)lsPrint()});
+ /* ลากวางบนคอม */
+ lsModal.addEventListener('dragstart',e=>{const s=e.target.closest('[data-ls-seat],[data-ls-g]');if(!s)return;const v=s.dataset.lsSeat?'s:'+s.dataset.lsSeat:'g:'+s.dataset.lsG;e.dataTransfer.setData('text/plain',v);e.dataTransfer.effectAllowed='move'});
+ lsModal.addEventListener('dragover',e=>{if(e.target.closest('[data-ls-seat],[data-ls-drop]'))e.preventDefault()});
+ lsModal.addEventListener('drop',e=>{const d=e.target.closest('[data-ls-seat],[data-ls-drop]');if(!d)return;e.preventDefault();const v=e.dataTransfer.getData('text/plain');if(!v)return;
+  if(d.dataset.lsDrop==='un'){if(v.startsWith('s:')){const k=+v.slice(2),M=lsMap(TBL.get(LS.tid)),o=M.occ.get(k);if(o)lsSave(new Map([[o.g.id,M.seated.get(o.g.id).filter(x=>x!==k)]]),`${lsLabel(o.g,o.i)} ลุกจากที่ ${k}`)}return}
+  const k=+d.dataset.lsSeat;LS.sel=v.startsWith('s:')?{type:'seat',k:+v.slice(2)}:{type:'guest',gid:v.slice(2)};lsTapSeat(k)});
 }
 function openFavorTypes(){
  let list=S.st.favorTypes.map(x=>({...x}));
@@ -1628,7 +1730,7 @@ function printNameHTML(){const gs=S.st.guests.filter(g=>!g.removed).sort((a,b)=>
  return `<p class="eyebrow">WANIDA &amp; NATTAKORN · 16 JANUARY 2027</p><h1>หาโต๊ะของคุณ · Find your table</h1><p>เรียงตามชื่อ (ไม่นับคำนำหน้า เช่น พี่ คุณ น้า) · ${gs.length} รายการ</p><div class="cols2">${gs.map(g=>`<div class="ln"><span>${esc(g.name)}${g.real?` <small>(${esc(g.real)})</small>`:''}</span><b>${esc(g.table?TBL.get(g.table).label:'—')}</b></div>`).join('')}</div>`}
 function doPrint(mode,html){const body=html||(mode==='name'?printNameHTML():printTableHTML());
  if(_dl){const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n').replace(/#print\{display:none\}/,'');
-  download(mode==='coupon'?'คูปองเลขนำโชค.html':mode==='name'?'รายชื่อเรียงตามชื่อ.html':'รายชื่อตามโต๊ะ.html','<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>พิมพ์รายชื่อ</title><style>'+css+' #print{display:block}</style></head><body><div id="print">'+body+'</div><script>setTimeout(()=>print(),300)<\/script></body></html>','text/html');return}
+  download(mode==='long'?'ผังที่นั่งโต๊ะยาว.html':mode==='coupon'?'คูปองเลขนำโชค.html':mode==='name'?'รายชื่อเรียงตามชื่อ.html':'รายชื่อตามโต๊ะ.html','<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>พิมพ์รายชื่อ</title><style>'+css+' #print{display:block}</style></head><body><div id="print">'+body+'</div><script>setTimeout(()=>print(),300)<\/script></body></html>','text/html');return}
  const pr=document.getElementById('print');pr.innerHTML=body;const imgs=[...pr.querySelectorAll('img')];
  Promise.race([Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))),new Promise(r=>setTimeout(r,2500))]).then(()=>setTimeout(()=>window.print(),50))}
 
@@ -1670,6 +1772,7 @@ app.addEventListener('click',e=>{
   case 'band':{const g=getG(el.dataset.gid);if(!g)break;const nb=g.band===v?'':v;commit(withGuests(gs=>gs.map(x=>x.id===g.id?{...x,band:nb}:x)),nb?`«${g.name}» สาย${BANDMAP.get(nb).name} · ${BANDMAP.get(nb).label}`:`ล้างสายรัด «${g.name}»`);break}
   case 'fav-types':openFavorTypes();break;
   case 'rsvp':openRsvp();break;
+  case 'longseat':openLongSeats(el.dataset.tid);break;
   case 'checkin':openCheckin(el.dataset.gid);break;
   case 'walkin-new':openCheckin(null,S.query);break;
   case 'lucky-gen':luckyGen();break;

@@ -645,9 +645,17 @@ function buildTables(){const c=C(),T=[],CX=MW/2;
  for(let k=0;k<c.long.bride;k++)L.push(mk(String.fromCharCode(65+li++),'long','bride',CX+10+k*(LW+14),y,LW,LH,c.long.cap));
  /* โต๊ะกลม: ถัดออกไปซ้าย/ขวาของโต๊ะยาว · เต็มแถวแล้วลงแถวใหม่ */
  const gEdge=c.long.groom?CX-10-c.long.groom*(LW+14)+14-12:CX-10,bEdge=c.long.bride?CX+10+c.long.bride*(LW+14)-14+12:CX+10;
- const gCols=Math.max(1,Math.floor((gEdge-6+G)/(TW+G))),bCols=Math.max(1,Math.floor((MW-6-bEdge+G)/(TW+G)));let ri=1,maxY=y+(L.length?LH:0);
- for(let i=0;i<c.round.groom;i++){const r=Math.floor(i/gCols),k=i%gCols;const t=mk(String(ri++),'round','groom',gEdge-(k+1)*(TW+G)+G,y+r*(TH+G),TW,TH,c.round.cap);maxY=Math.max(maxY,t.y+TH)}
- for(let i=0;i<c.round.bride;i++){const r=Math.floor(i/bCols),k=i%bCols;const t=mk(String(ri++),'round','bride',bEdge+k*(TW+G),y+r*(TH+G),TW,TH,c.round.cap);maxY=Math.max(maxY,t.y+TH)}
+ /* ช่องวางโต๊ะกลมต่อฝั่ง: ข้างโต๊ะยาวก่อน (ถ้ามีที่) แล้วต่อใต้โต๊ะยาวเต็มครึ่งผัง */
+ const half=Math.floor((CX-10-6+G)/(TW+G)),yBelow=y+(L.length?LH+22:0);
+ const slots=(side,n)=>{const out=[];const edge=side==='groom'?gEdge:bEdge;const room=side==='groom'?edge-6:MW-6-edge;const cols=Math.floor((room+G)/(TW+G));
+  const besideRows=L.length&&cols>0?Math.max(1,Math.floor((LH+G)/(TH+G))):0;
+  for(let r=0;r<besideRows&&out.length<n;r++)for(let k=0;k<cols&&out.length<n;k++)out.push(side==='groom'?[edge-(k+1)*(TW+G)+G,y+r*(TH+G)]:[edge+k*(TW+G),y+r*(TH+G)]);
+  const y0=besideRows||!L.length?(L.length?yBelow:y):yBelow;
+  for(let i=0;out.length<n;i++){const r=Math.floor(i/half),k=i%half;out.push(side==='groom'?[CX-10-(k+1)*(TW+G)+G,y0+r*(TH+G)]:[CX+10+k*(TW+G),y0+r*(TH+G)])}
+  return out};
+ let ri=1,maxY=y+(L.length?LH:0);
+ for(const [x,yy] of slots('groom',c.round.groom)){const t=mk(String(ri++),'round','groom',x,yy,TW,TH,c.round.cap);maxY=Math.max(maxY,t.y+TH)}
+ for(const [x,yy] of slots('bride',c.round.bride)){const t=mk(String(ri++),'round','bride',x,yy,TW,TH,c.round.cap);maxY=Math.max(maxY,t.y+TH)}
  ALL_TABLES=T;TORD=new Map(T.map((t,i)=>[t.id,(t.kind==='vip'?0:t.kind==='long'?100:200)+i]));ALL_TABLES.sort((a,b)=>TORD.get(a.id)-TORD.get(b.id));
  TBL=new Map(ALL_TABLES.map(t=>[t.id,t]));TABLES=ALL_TABLES.slice();ACTIVE=new Set(TABLES.map(t=>t.id));MH=Math.max(560,maxY+40);
  MIRROR={};for(const kind of ['vip','long','round']){const g=T.filter(t=>t.kind===kind&&t.side==='groom'),b=T.filter(t=>t.kind===kind&&t.side==='bride');for(let i=0;i<Math.min(g.length,b.length);i++){MIRROR[g[i].id]=b[i].id;MIRROR[b[i].id]=g[i].id}}}
@@ -1470,7 +1478,7 @@ function openLongSeats(tid){
 
 /* ---------- เดโม: ตั้งค่างาน ---------- */
 function initials(n){const p=String(n||'').split(/\s*(?:&|และ|\+|,|\/)\s*/).filter(Boolean).map(x=>x.trim());if(p.length>=2)return (p[0][0]||'')+'·'+(p[1][0]||'');return (p[0]||'?').slice(0,2)}
-function applyCfg(nc,msg){CFG=normCfg(nc);try{localStorage.setItem(CFG_KEY,JSON.stringify(CFG))}catch{}buildTables();const st=parseState(S.st)||S.st;commit(st,msg||'บันทึกการตั้งค่างานแล้ว');document.title=`ผังที่นั่ง ${CFG.couple} · เดโม`}
+function applyCfg(nc,msg){CFG=normCfg(nc);try{localStorage.setItem(CFG_KEY,JSON.stringify(CFG))}catch{}buildTables();S.openTable=null;S.zoom=null;const st=parseState(S.st)||S.st;if(!commit(st,msg||'บันทึกการตั้งค่างานแล้ว')){toast(msg||'บันทึกการตั้งค่างานแล้ว');schedule()}document.title=`ผังที่นั่ง ${CFG.couple} · เดโม`}
 function openSetup(first){
  const c=C(),num=(name,v,lo,hi)=>`<input type="number" name="${name}" value="${v}" min="${lo}" max="${hi}" inputmode="numeric">`;
  const m=openModal(`<div class="dlg setup">${first?`<h2>👋 ลองใช้ผังที่นั่งงานแต่ง</h2><p class="desc">เดโมนี้เก็บข้อมูลไว้ใน<b>เบราว์เซอร์เครื่องนี้เท่านั้น</b> ไม่มีใครเห็นรายชื่อของคุณ · เริ่มจากงานตัวอย่าง หรือใส่งานของคุณเองก็ได้ แก้การตั้งค่าได้ตลอดที่ «⚙ ตั้งค่างาน»</p>

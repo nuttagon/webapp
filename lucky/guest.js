@@ -1,17 +1,15 @@
 /* หน้าแขก: พิมพ์ชื่อช่องเดียว → ขูด → ได้เลข · ใช้ทั้งในตัวอย่างและบนเว็บจริง (ต่างกันที่ A = ตัวเชื่อมข้อมูล)
-   A.state() → {phase, round} · A.join(name, rid) → {no, name, round} · A.wish({no, rid, text, priv}) · A.mine / A.keep(list) จำเลขไว้ในเครื่อง */
+   A.state() → {phase, round} · A.join(name, rid) → {no, name, round} · A.mine / A.keep(list) จำเลขไว้ในเครื่อง (เครื่องละ 1 เลข) */
 window.WNGUEST = (A) => {
 const $ = (id) => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('#v-guest [data-wn]').forEach((s) => { if (!s.firstChild) { s.setAttribute('viewBox', '0 0 1420 1040'); s.innerHTML = `<path fill-rule="evenodd" d="${window.WN_PATH}"/>`; } });
 const rid = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => 'abcdefghijklmnopqrstuvwxyz234567'[b & 31]).join('');
-let pending = null, phase = 'open';
+let pending = null, phase = 'open', tries = 20;
 const MSG = { before: ['ยังไม่เปิดรับชื่อ', 'พอถึงงานแล้วสแกน QR ที่โต๊ะลงทะเบียนอีกครั้งนะ'], closed: ['ปิดรับชื่อแล้ว', 'กำลังจะจับรางวัล มาลุ้นกันหน้าเวทีได้เลย'], qr: ['สแกน QR ที่หน้างานก่อนนะ', 'เปิดกล้องมือถือส่องป้าย QR ที่โต๊ะลงทะเบียน แล้วเข้าจากตรงนั้น'], full: ['เลขหมดแล้ว', 'แจ้งเจ้าหน้าที่ที่โต๊ะลงทะเบียนได้เลย'] };
 function home() {
   opened = true; $('g-card').hidden = true; const gate = MSG[phase]; $('g-find').hidden = !!gate; $('g-gate').hidden = !gate; if (gate) { $('gate-t').textContent = gate[0]; $('gate-p').textContent = gate[1]; $('gate-b').hidden = phase !== 'before'; }
-  const box = $('g-mine'); box.hidden = !A.mine.length; $('mine-l').replaceChildren(...A.mine.map((g) => { const b = document.createElement('button'), i = document.createElement('i'), n = document.createElement('span'); b.type = 'button'; i.textContent = g.no; n.textContent = g.name; b.append(i, n); b.onclick = () => card(g, true); return b; }));
-  $('g-find').querySelector('h1').textContent = A.mine.length ? 'ลงชื่อให้คนข้างๆ' : 'ลุ้นรางวัลคืนนี้'; $('find-p').textContent = A.mine.length ? 'สำหรับคนที่มางานแต่ไม่มีมือถือ' : 'มาถึงงานแล้ว พิมพ์ชื่อรับเลขไปลุ้น 3 รางวัลบนเวที';
 }
-async function refresh() { try { const s = await A.state(); phase = s.phase; } catch (e) { /* เน็ตสะดุด: ให้ลองส่งชื่อได้ */ } if ($('g-card').hidden) home(); }
+async function refresh() { try { const s = await A.state(); phase = s.phase; } catch (e) { if (--tries > 0) setTimeout(refresh, 4000); if (!$('g-card').hidden) return; /* เน็ตสะดุด: ให้ลองส่งชื่อได้ */ } if ($('g-card').hidden || !A.mine.includes(me)) home(); }      // เริ่มรอบใหม่แล้ว เลขรอบเก่าต้องหายไป
 $('gate-b').onclick = refresh;
 $('nm').addEventListener('input', () => { $('nmsg').textContent = ''; });
 $('p-new').addEventListener('submit', async (e) => {
@@ -19,21 +17,16 @@ $('p-new').addEventListener('submit', async (e) => {
   if (b.disabled) return; if (!pending || pending.name !== name) pending = { name, rid: rid() };        // ส่งซ้ำด้วย rid เดิม = ได้เลขเดิม ไม่เปลืองเลข
   b.disabled = true; b.textContent = 'กำลังออกเลขให้…';
   try {
-    const r = await A.join(name, pending.rid), g = { no: r.no, name: r.name, rid: pending.rid }; if (r.round) g.round = r.round; A.keep(A.mine.concat(g)); pending = null; $('nmsg').textContent = ''; $('nm').value = ''; $('nm').blur(); card(g);
+    const r = await A.join(name, pending.rid), g = { no: r.no, name: r.name, rid: pending.rid }; if (r.round) g.round = r.round; A.keep([g]); pending = null; $('nmsg').textContent = ''; $('nm').value = ''; $('nm').blur(); card(g);
   } catch (err) {
-    const c = err && err.code; if (MSG[c]) { phase = c; home(); } else $('nmsg').textContent = c === 'limit' ? 'มือถือเครื่องนี้ลงชื่อครบ 4 คนแล้ว คนต่อไปลงที่โต๊ะลงทะเบียนได้' : 'สัญญาณไม่ค่อยดี กดอีกครั้งได้เลย ไม่ได้เลขซ้ำ';
+    const c = err && err.code; if (MSG[c]) { phase = c; home(); } else $('nmsg').textContent = 'สัญญาณไม่ค่อยดี กดอีกครั้งได้เลย ไม่ได้เลขซ้ำ';
   }
   b.disabled = false; b.textContent = 'รับเลขลุ้นรางวัล';
 });
-$('w-form').addEventListener('submit', async (e) => {
-  e.preventDefault(); const text = $('wish2').value.trim(), b = $('w-form').querySelector('.ok'), g = me; if (!text) return $('wish2').focus(); b.disabled = true;
-  try { await A.wish({ no: g.no, rid: g.rid, text, priv: $('priv2').checked }); g.wished = true; A.keep(A.mine); $('w-form').reset(); $('w-form').hidden = true; $('w-done').textContent = 'ส่งถึงอีฟกับบ๊อบแล้ว ขอบคุณมากนะ'; } catch (err) { $('w-done').textContent = 'ส่งไม่ไป ลองกดอีกครั้งนะ'; }
-  b.disabled = false;
-});
 const foil = $('foil'), fc = foil.getContext('2d', { willReadFrequently: true }); let opened = true, last = null, moves = 0, me = null, shot = null;
 function card(g, seen = false) {
-  me = g; shot = null; $('w-form').hidden = true; $('w-done').textContent = '';
-  $('g-find').hidden = $('g-gate').hidden = $('g-mine').hidden = true; $('g-card').hidden = false; $('ticket').classList.remove('open'); opened = false; last = null; moves = 0;
+  me = g; shot = null;
+  $('g-find').hidden = $('g-gate').hidden = true; $('g-card').hidden = false; $('ticket').classList.remove('open'); opened = false; last = null; moves = 0;
   $('g-no').textContent = g.no; $('g-who').textContent = g.name; if (seen || g.seen) return open();
   $('g-title').textContent = 'ขูดดูเลขของคุณ'; $('g-lead').textContent = 'ใช้นิ้วถูแผ่นสีชมพูให้ทั่ว'; $('g-skip').hidden = false; $('g-save').hidden = true; foil.style.visibility = 'visible'; drawFoil();
   $('g-title').scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
@@ -58,7 +51,7 @@ function check() {      // ดูเฉพาะแถบกลางที่�
 }
 function open() {
   if (opened) return; opened = true; $('ticket').classList.add('open'); setTimeout(() => { if (opened) foil.style.visibility = 'hidden'; }, 750);
-  $('g-title').textContent = 'นี่คือเลขของคุณ'; $('g-lead').textContent = 'บันทึกรูปไว้ แล้วรอลุ้นหน้าเวที\nต้องอยู่ในงานตอนประกาศนะ'; $('g-skip').hidden = true; $('g-save').hidden = false; $('w-form').hidden = !!me.wished; if (me.wished) $('w-done').textContent = 'ข้อความของคุณส่งถึงอีฟกับบ๊อบแล้ว ขอบคุณมากนะ';
+  $('g-title').textContent = 'นี่คือเลขของคุณ'; $('g-lead').textContent = 'บันทึกรูปไว้ แล้วรอลุ้นหน้าเวที\nต้องอยู่ในงานตอนประกาศนะ'; $('g-skip').hidden = true; $('g-save').hidden = false;
   const g = me; if (!g.seen) { g.seen = true; A.keep(A.mine); } picture(g).then((b) => { if (me === g) shot = b; }).catch(() => {});      // เตรียมรูปไว้ก่อน กดบันทึกแล้วจะได้ทันที
 }
 foil.addEventListener('pointerdown', (e) => { last = at(e); foil.setPointerCapture(e.pointerId); rub(e); });
@@ -99,8 +92,7 @@ $('g-save').onclick = async () => {
   $('g-save').disabled = false;
 };
 $('shut').onclick = () => { $('sheet').hidden = true; $('g-save').focus(); }; addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('sheet').hidden) $('shut').click(); });
-$('g-back').onclick = () => { home(); scrollTo(0, 0); refresh(); };
 if (document.fonts) { document.fonts.load('500 20px Trirong', 'ข').catch(() => 0); document.fonts.ready.then(() => { if (!opened && !moves) drawFoil(); }); }
-const mineNow = A.mine; if (mineNow.length === 1) card(mineNow[0], !!mineNow[0].seen); else home(); refresh();
+if (A.mine.length) card(A.mine[0], !!A.mine[0].seen); else home(); refresh(); addEventListener('pageshow', (e) => { if (e.persisted) refresh(); });
 return { refresh, redraw: () => { if (!opened && !moves) drawFoil(); } };
 };

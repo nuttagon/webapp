@@ -34,7 +34,7 @@ function demoList() {
 
 /* ---------- ข้อมูลที่จำไว้ในเครื่องนี้ ---------- */
 const norm = (s) => String(s).toLowerCase().replace(/^(คุณ|นางสาว|นาย|นาง|น\.ส\.|ภก\.|ภญ\.)\s*/, '').replace(/\s+/g, ' ').trim();
-let S = { list: null, extra: [], results: [], prizes: ['รางวัลที่ 3', 'รางวัลที่ 2', 'รางวัลที่ 1'], wishes: [], deals: 0, look: 'drape', sfx: 'glo', read: false, ratio: 'auto' };
+let S = { list: null, extra: [], results: [], prizes: ['รางวัลที่ 3', 'รางวัลที่ 2', 'รางวัลที่ 1'], deals: 0, look: 'drape', sfx: 'glo', read: false, ratio: 'auto' };
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 const LIVE = window.WNLIVE || null, demo = LIVE ? [] : demoList();
@@ -283,16 +283,15 @@ $('reg').addEventListener('toggle', regUI);
 $('reg-o').onclick = async () => { $('reg-o').disabled = true; try { await setOpen(!reg.open); msg(reg.open ? 'เปิดแล้ว แขกสแกน QR รับเลขได้เลย' : 'ปิดแล้ว พร้อมจับรางวัล'); } catch (e) { msg('เปลี่ยนไม่ได้ เช็กเน็ตแล้วลองใหม่'); } $('reg-o').disabled = false; };
 $('reg-f').addEventListener('submit', async (e) => { e.preventDefault(); const name = $('reg-n').value.trim(); if (!name) return $('reg-n').focus(); try { const g = LIVE ? await LIVE.call('POST', { name, rid: LIVE.rid() }) : enrol(name); if (LIVE) await sync(); else { paint(); regUI(); } $('reg-n').value = ''; msg(`${g.name} ได้เลข ${g.no} เขียนใส่กระดาษให้ด้วยนะ`); } catch (err) { msg('เพิ่มไม่ได้ เช็กเน็ตแล้วลองใหม่'); } });
 $('reg-p').onclick = () => { $('sign-q').replaceChildren(qrSvg(reg.url)); print(); };
-$('reg-x').onclick = async () => { if (Date.now() - arm > 5000) { arm = Date.now(); $('reg-x').textContent = 'กดอีกครั้งเพื่อล้างทั้งหมด'; setTimeout(() => { $('reg-x').textContent = 'ล้างรายชื่อ เริ่มใหม่'; }, 5000); return; } arm = 0; try { if (LIVE) { await LIVE.call('PUT', { reset: true }); await sync(); } else { S.list = []; S.extra = []; S.open = true; reg.open = true; } reset('ล้างผลแล้ว'); regUI(); msg('ล้างรายชื่อแล้ว เลขที่ทดลองไว้ใช้ไม่ได้อีก'); } catch (e) { msg('ล้างไม่ได้ เช็กเน็ตแล้วลองใหม่'); } };
-if ($('reg-d')) $('reg-d').onclick = () => { S.list = null; S.extra = []; S.open = true; reg.open = true; reset('ล้างผลแล้ว'); regUI(); msg('ใส่ชื่อสมมุติ 96 คนกลับมาแล้ว'); };
-if ($('reg-w')) $('reg-w').onclick = async () => { try { const { wishes } = await LIVE.call('GET', null, '?wishes=1'); const q = (t) => '"' + String(t).replace(/"/g, '""') + '"', csv = '\ufeffเลข,ชื่อ,ข้อความ,อ่านเฉพาะบ่าวสาว\n' + wishes.map((w) => [w.no, w.name, w.text, w.priv ? 'ใช่' : ''].map(q).join(',')).join('\n'), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'WN-wishes.csv'; a.click(); msg(`มีคำอวยพร ${wishes.length} ข้อความ`); } catch (e) { msg('โหลดไม่ได้ เช็กเน็ตแล้วลองใหม่'); } };
+$('reg-x').onclick = async () => { if (Date.now() - arm > 5000) { arm = Date.now(); $('reg-x').textContent = 'กดอีกครั้งเพื่อล้างทั้งหมด'; setTimeout(() => { $('reg-x').textContent = 'ล้างรายชื่อ เริ่มใหม่'; }, 5000); return; } arm = 0; try { if (LIVE) { await LIVE.call('PUT', { reset: true }); await sync(); } else { S.list = []; S.extra = []; S.mine = []; S.open = true; reg.open = true; } reset('ล้างผลแล้ว'); regUI(); msg('ล้างรายชื่อแล้ว เลขที่ทดลองไว้ใช้ไม่ได้อีก'); } catch (e) { msg('ล้างไม่ได้ เช็กเน็ตแล้วลองใหม่'); } };
+if ($('reg-d')) $('reg-d').onclick = () => { S.list = null; S.extra = []; S.mine = []; S.open = true; reg.open = true; reset('ล้างผลแล้ว'); regUI(); msg('ใส่ชื่อสมมุติ 96 คนกลับมาแล้ว'); };
 if ($('o-key')) $('o-key').addEventListener('submit', (e) => { e.preventDefault(); LIVE.setKey($('key').value.trim()); $('key').value = ''; sync(); });
 $('clear').onclick = () => reset('ล้างผลแล้ว');
 
 /* ---- เปิดหน้า ---- */
-if ($('v-guest') && window.WNGUEST) guest = window.WNGUEST({ mine: S.mine || [], keep(l) { this.mine = S.mine = l; save(); }, state: async () => ({ phase: reg.open ? 'open' : 'closed' }),
-  join: async (name, rid) => { if (!reg.open) throw { code: 'closed' }; return enrol(name, rid); }, wish: async (w) => { S.wishes.push(w); save(); } });
-const hot = self.claude && self.claude.hot, draft = ['nm', 'wish2', 'wname', 'wnum', 'reg-n'].filter($);
+if ($('v-guest') && window.WNGUEST) guest = window.WNGUEST({ get mine() { return S.mine || (S.mine = []); }, keep(l) { S.mine = l; save(); }, state: async () => ({ phase: reg.open ? 'open' : 'closed' }),
+  join: async (name, rid) => { if (!reg.open) throw { code: 'closed' }; return enrol(name, rid); } });
+const hot = self.claude && self.claude.hot, draft = ['nm', 'wname', 'wnum', 'reg-n'].filter($);
 if (hot && hot.snapshot) hot.snapshot(() => ({ g: game, v: view, d: draft.map((i) => $(i).value) }));
 const start = (d) => { if (d && d.d) draft.forEach((i, k) => { $(i).value = d.d[k] || ''; }); if (d && GAMES.some((g) => g[0] === d.g)) game = d.g; show(!$('v-guest') ? 'stage' : (d && d.v) || (location.hash === '#stage' ? 'stage' : 'guest')); regUI(); };
 if (LIVE) { game = 'join'; sync(); setInterval(() => { if (!document.hidden && (phase === 'idle' || !isDraw())) sync(); }, 5000); }

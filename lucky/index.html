@@ -47,7 +47,6 @@ label.f{display:block;font-size:15px;margin-bottom:6px}.paper label.f{color:#665
 .ok{width:100%;min-height:52px;border:0;border-radius:999px;background:var(--ink);color:var(--ivory);font-weight:500;font-size:17px;margin-top:8px}
 .ok.soft{background:none;border:1px solid var(--ink);color:var(--ink);font-weight:400}
 .pane .lead{white-space:pre-line}.in.big{min-height:58px;font-size:20px;margin-bottom:12px}#nmsg{margin:-2px 0 10px;color:var(--rose);font-size:15px}.ok:disabled{opacity:.6}
-.mine{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0 26px}.mine button{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 18px;border-radius:999px;border:1px solid var(--olive);background:var(--garden2);font-size:17px;max-width:100%}.mine i{font:600 28px/1 var(--num);color:var(--blush);letter-spacing:.04em}.mine span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .note{font-size:14px;margin-top:12px;color:#665d50}.note:empty{display:none}.pane>section>.note{color:var(--soft)}
 .sheet{position:fixed;inset:0;z-index:9;background:rgba(18,18,5,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;text-align:center}
 .sheet img{display:block;max-width:100%;max-height:calc(100dvh - 190px);border-radius:10px;-webkit-touch-callout:default;user-select:auto}
@@ -66,7 +65,6 @@ label.f{display:block;font-size:15px;margin-bottom:6px}.paper label.f{color:#665
 <main id="v-guest" class="guest">
   <div class="photo"><svg data-wn aria-hidden="true"></svg><div class="names">Wanida &amp; Nattakorn</div></div>
   <div class="pane">
-    <section id="g-mine" hidden><div class="mine" id="mine-l"></div></section>
     <section id="g-gate" hidden><h1 id="gate-t"></h1><p class="lead" id="gate-p"></p><div class="acts"><button class="btn line" id="gate-b" type="button">ลองใหม่</button></div></section>
     <section id="g-find">
       <h1>ลุ้นรางวัลคืนนี้</h1>
@@ -87,14 +85,6 @@ label.f{display:block;font-size:15px;margin-bottom:6px}.paper label.f{color:#665
         <canvas id="foil" aria-hidden="true"></canvas>
       </div>
       <div class="acts"><button class="btn line" id="g-skip">เปิดเลขเลย ไม่ขูด</button><button class="btn" id="g-save" hidden>บันทึกรูปเลขนี้</button></div>
-      <form class="paper" id="w-form" hidden style="margin-top:34px">
-        <label class="f" for="wish2">ฝากคำอวยพรหรือข้อความถึงบ่าวสาว</label>
-        <textarea class="in" id="wish2" rows="3" maxlength="400" placeholder="เขียนถึงอีฟกับบ๊อบได้เลย"></textarea>
-        <label class="ck"><input type="checkbox" id="priv2"><span>ให้บ่าวสาวอ่านเท่านั้น ไม่ขึ้นเว็บ</span></label>
-        <button class="ok">ส่งข้อความ</button>
-      </form>
-      <p class="lead" id="w-done" role="status" style="margin:18px 0"></p>
-      <div class="acts"><button class="btn line" id="g-back">ลงชื่อให้คนที่ไม่มีมือถือ</button></div>
     </section>
   </div>
 </main>
@@ -108,12 +98,11 @@ label.f{display:block;font-size:15px;margin-bottom:6px}.paper label.f{color:#665
   const get = (k) => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* โหมดส่วนตัว */ } };
   const t0 = new URLSearchParams(location.search).get('t') || ''; if (t0) put('wn-lucky-t', t0);
   let dev = get('wn-lucky-dev'); if (!dev) { dev = 'd' + Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => (b % 36).toString(36)).join(''); put('wn-lucky-dev', dev); }
-  const staff = get('wn-seat-key');      // เครื่องที่โต๊ะลงทะเบียน (เปิดผังที่นั่งอยู่แล้ว) ลงให้แขกได้ไม่จำกัด
   let mine = []; try { mine = JSON.parse(get('wn-lucky-mine') || '[]'); } catch (e) { /* เริ่มใหม่ */ }
-  const call = async (body) => { const c = new AbortController(), tm = setTimeout(() => c.abort(), 15000); try { const r = await fetch('/api/lucky', { method: body ? 'POST' : 'GET', cache: 'no-store', signal: c.signal, headers: { 'content-type': 'application/json', ...(staff ? { 'x-admin-key': staff } : {}) }, body: body ? JSON.stringify(body) : undefined }), d = await r.json(); if (!r.ok) throw { code: d.error }; return d; } finally { clearTimeout(tm); } };
-  window.WNGUEST({ mine, photo: 'couple.jpg', keep(l) { this.mine = staff ? [] : l; if (!staff) put('wn-lucky-mine', JSON.stringify(l)); },
-    async state() { const s = await call(); const keep = this.mine.filter((g) => !g.round || g.round === s.round); if (keep.length !== this.mine.length) this.keep(keep); return s.phase === 'open' && !staff && !(t0 || get('wn-lucky-t')) ? { ...s, phase: 'qr' } : staff && s.phase !== 'before' ? { ...s, phase: 'open' } : s; },
-    join: (name, rid) => call({ name, rid, dev, t: t0 || get('wn-lucky-t') }), wish: (w) => call({ wish: w.text, no: w.no, rid: w.rid, priv: w.priv }) });
+  const call = async (body) => { const c = new AbortController(), tm = setTimeout(() => c.abort(), 15000); try { const r = await fetch('/api/lucky', { method: body ? 'POST' : 'GET', cache: 'no-store', signal: c.signal, headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }), d = await r.json(); if (!r.ok) throw { code: d.error }; return d; } finally { clearTimeout(tm); } };
+  window.WNGUEST({ mine, photo: 'couple.jpg', keep(l) { this.mine = l; put('wn-lucky-mine', JSON.stringify(l)); },
+    async state() { const s = await call(); const keep = this.mine.filter((g) => !g.round || g.round === s.round); if (keep.length !== this.mine.length) this.keep(keep); return s.phase === 'open' && !(t0 || get('wn-lucky-t')) ? { ...s, phase: 'qr' } : s; },
+    join: (name, rid) => call({ name, rid, dev, t: t0 || get('wn-lucky-t') }) });
 })();
 </script>
 </body>

@@ -1,15 +1,13 @@
 // เลขนำโชคหน้างาน (/lucky/): แขกที่มาถึงงานสแกน QR พิมพ์ชื่อ แล้วได้เลข 3 หลัก · เก็บใน Netlify Blobs store "wn-lucky"
 //  แขก        GET  /api/lucky                      → { phase: before|open|closed, round, count }
-//             POST /api/lucky {name, rid, dev, t}   t = รหัสใน QR · rid เดิมส่งซ้ำได้เลขเดิม → { no, name, round }
-//             POST /api/lucky {wish, no, rid, priv} → ฝากคำอวยพร
+//             POST /api/lucky {name, rid, dev, t}   t = รหัสใน QR · rid เดิมหรือเครื่องเดิม (dev) ได้เลขเดิม → { no, name, round }
 //  บ่าวสาว    (x-admin-key = รหัสเดียวกับผังที่นั่ง)
-//             GET  ?all=1  รายชื่อทั้งหมด + รหัส QR · GET ?wishes=1 คำอวยพร
+//             GET  ?all=1  รายชื่อทั้งหมด + รหัส QR
 //             PUT  {open:true|false} · {remove:"123"} · {reset:true} เริ่มรอบใหม่ (ข้อมูลรอบเก่ายังอยู่ในที่เก็บ)
 import { getStore } from "@netlify/blobs";
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 
 const ADMIN_SHA256 = process.env.LUCKY_TEST_SHA256 || "2ee9bdbbd4a160ab5ded5fef4fbbc7685543abd25f26ca92aacafcac6e78bacd"; // รหัสเดียวกับ /seating
-const PER_PHONE = 4;
 const same = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && timingSafeEqual(x, y); };
 const admin = (req) => same(createHash("sha256").update(req.headers.get("x-admin-key") || "").digest("hex"), ADMIN_SHA256);
 const json = (obj, status = 200) =>
@@ -37,9 +35,8 @@ export default async (req) => {
   const R = cfg.round, phase = cfg.open ? "open" : cfg.opened ? "closed" : "before";
 
   if (req.method === "GET") {
-    if (q.has("all") || q.has("wishes")) {
+    if (q.has("all")) {
       if (!boss) return json({ error: "forbidden" }, 403);
-      if (q.has("wishes")) { const out = []; for (const k of await keys(store, `${R}/w/`)) out.push(await store.get(`${R}/w/${k}`, { type: "json" })); return json({ wishes: out.filter(Boolean).sort((a, b) => a.t - b.t) }); }
       return json({ phase, round: R, code: cfg.code, tickets: (await keys(store, `${R}/n/`)).map(parse).sort((a, b) => a.t - b.t) });
     }
     return json({ phase, round: R, count: (await keys(store, `${R}/n/`)).length });
@@ -49,10 +46,6 @@ export default async (req) => {
 
   if (req.method === "POST") {
     const rid = id(body.rid); if (!rid) return json({ error: "bad request" }, 400);
-    if (typeof body.wish === "string") {                       // ฝากคำอวยพรได้เฉพาะคนที่มีเลข
-      const mine = await store.get(`${R}/r/${rid}`, { type: "json" }), text = clean(body.wish, 400); if (!mine || !text) return json({ error: "bad request" }, 400);
-      await store.setJSON(`${R}/w/${mine.no}`, { no: mine.no, name: mine.name, text, priv: !!body.priv, t: Date.now() }); return json({ ok: true });
-    }
     const was = await store.get(`${R}/r/${rid}`, { type: "json" }); if (was) return json({ no: was.no, name: was.name, round: R });
     const name = clean(body.name, 40), dev = id(body.dev); if (!name) return json({ error: "name" }, 400);
     if (!boss) {
@@ -61,7 +54,7 @@ export default async (req) => {
       if (!dev) return json({ error: "bad request" }, 400);
     }
     const [used, mine] = await Promise.all([keys(store, `${R}/t/`), boss ? [] : keys(store, `${R}/d/${dev}/`)]);
-    if (mine.length >= PER_PHONE) return json({ error: "limit" }, 429);
+    for (const no of mine) { const k = await keys(store, `${R}/n/${no}.`); if (k.length) return json({ no, name: parse(`${no}.${k[0]}`).name, round: R }); }      // เครื่องละ 1 เลข (เลขที่ถูกลบแล้วไม่นับ)
     const taken = new Set(used), t = Date.now(), mark = `${Buffer.from(name, "utf8").toString("base64url")}.${t.toString(36)}.${createHash("sha256").update(rid).digest("hex").slice(0, 8)}`;
     for (let n = 0; n < 200; n++) {
       const free = []; for (const d of DECK) if (!taken.has(d)) { free.push(d); if (free.length === 8) break; } if (!free.length) break;

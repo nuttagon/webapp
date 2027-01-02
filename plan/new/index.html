@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>สร้างงานใหม่ · ผังที่นั่ง</title>
+<style>
+@font-face{font-family:T;src:url(/seating/fonts/thai-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:T;src:url(/seating/fonts/thai-600.woff2) format("woff2");font-weight:600}
+body{margin:0;background:#F6F1EC;color:#3A2A30;font:15px/1.6 T,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:22px;color:#7E3B52;margin:0 0 4px}p.s{color:#7A6A70;margin:0 0 18px}
+.card{background:#fff;border:1px solid #E6DCD4;border-radius:16px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:13px;color:#7A6A70;margin:8px 0 4px}
+input{width:100%;box-sizing:border-box;font:inherit;border:1px solid #DCD0C6;border-radius:10px;padding:9px 11px}
+button{font:inherit;border:0;border-radius:10px;padding:9px 16px;background:#7E3B52;color:#fff;cursor:pointer;margin-top:12px}
+button.sm{padding:5px 10px;margin:0 0 0 6px;font-size:13px;background:#F1E6E9;color:#7E3B52}
+.ev{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 0;border-top:1px solid #F0E8E2}.ev:first-child{border-top:0}
+.ev b{flex:1;min-width:140px}.ev small{color:#9A8A90}
+.link{word-break:break-all;background:#F8F3EF;border-radius:10px;padding:10px;font-size:13.5px;margin-top:10px}
+.err{color:#B0413E;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<h1>สร้างงานใหม่ · ผังที่นั่ง (เบต้า)</h1>
+<p class="s">สำหรับบ๊อบสร้างลิงก์ให้คู่บ่าวสาวที่จะลองใช้ · แต่ละงานได้ลิงก์ของตัวเอง ข้อมูลบันทึกออนไลน์แยกกัน · ใครมีลิงก์ก็แก้ได้ ส่งให้เฉพาะคู่บ่าวสาว</p>
+<div class="card">
+ <label>รหัสผู้ดูแล (รหัสเดียวกับลิงก์ผังที่นั่งของบ๊อบ #k=)</label><input id="ak" type="password" autocomplete="off">
+ <label>ชื่อบ่าวสาว (ตั้งชื่อเรียกงาน)</label><input id="cp" placeholder="เช่น ต้น & นุ่น">
+ <button id="mk">＋ สร้างงาน</button>
+ <div id="out"></div>
+</div>
+<div class="card"><b>งานที่สร้างแล้ว</b> <button class="sm" id="ls">↻ โหลดรายการ</button><div id="list"></div></div>
+</main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+try{$('#ak').value=localStorage.getItem('wn-seat-key')||localStorage.getItem('plan-admin')||''}catch{}
+const url=e=>`${location.origin}/plan/#e=${e.id}&k=${e.key}`;
+const copyBtn=u=>`<button class="sm" onclick="navigator.clipboard.writeText('${u}').then(()=>this.textContent='คัดลอกแล้ว ✓')">คัดลอกลิงก์</button>`;
+async function call(method,body){const k=$('#ak').value.trim();try{localStorage.setItem('plan-admin',k)}catch{}
+ const r=await fetch('/api/events',{method,headers:{'x-admin-key':k,'content-type':'application/json'},body:body?JSON.stringify(body):undefined});
+ if(r.status===403)throw new Error('รหัสผู้ดูแลไม่ถูกต้อง');if(!r.ok)throw new Error('ทำไม่สำเร็จ ('+r.status+')');return r.json()}
+$('#mk').onclick=async()=>{$('#out').innerHTML='';try{const e=await call('POST',{couple:$('#cp').value});const u=url(e);
+ $('#out').innerHTML=`<div class="link">✅ สร้าง «${esc(e.couple)}» แล้ว · ส่งลิงก์นี้ให้คู่บ่าวสาว<br><a href="${u}" target="_blank">${esc(u)}</a></div>${copyBtn(u)}`;load()}catch(x){$('#out').innerHTML=`<p class="err">${esc(x.message)}</p>`}};
+async function load(){try{const j=await call('GET');$('#list').innerHTML=j.events.map(e=>`<div class="ev"><b>${esc(e.couple)}</b><small>${new Date(e.created).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'})}</small><a href="${url(e)}" target="_blank">เปิด</a>${copyBtn(url(e))}</div>`).join('')||'<p class="s">ยังไม่มี</p>'}catch(x){$('#list').innerHTML=`<p class="err">${esc(x.message)}</p>`}}
+$('#ls').onclick=load;if($('#ak').value)load();
+</script>
+</body>
+</html>

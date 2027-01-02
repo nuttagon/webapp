@@ -45,7 +45,8 @@ def sample_state(seed=7):
     guests.append({'id': 'd900', 'name': 'ต่อ + ป่าน', 'group': 'เพื่อนมหาลัยเจ้าบ่าว', 'side': 'groom', 'base': 2,
                    'plus': 0, 'kids': 0, 'kidsCut': 0, 'table': None, 'removed': False, 'note': 'คู่รัก', 'real': ''})
     return {'version': 1, 'layout': 2, 'capsV': 2, 'sideV': 2, 'extra5': False, 'caps': {}, 'guests': guests,
-            'brideTarget': 150, 'groomTarget': 150}
+            'brideTarget': 150, 'groomTarget': 150,
+            'favorTypes': [{'id': 'a', 'name': 'เทียนหอม', 'stock': 90}, {'id': 'b', 'name': 'พวงกุญแจ', 'stock': 90}]}
 
 
 ZONES = {g: z for g, (_, z) in GROUPS.items()}
